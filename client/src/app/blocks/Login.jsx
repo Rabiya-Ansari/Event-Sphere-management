@@ -16,9 +16,7 @@ const Login = () => {
   const handleSubmit = (e) => {
     e.preventDefault()
 
-    const formData = new FormData(e.target)
-
-    console.log(Object.fromEntries(formData.entries()))
+   
   }
 
   return (
