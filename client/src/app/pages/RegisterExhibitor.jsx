@@ -56,7 +56,6 @@ const RegisterExhibitor = () => {
 
           <FieldSeparator />
 
-          {/* Expo Application */}
           <FieldSet>
             <FieldLegend className="text-xl font-bold">
               Expo Application
@@ -86,7 +85,7 @@ const RegisterExhibitor = () => {
 
           <FieldSeparator />
 
-          {/* Products and Services */}
+
           <FieldSet>
             <FieldLegend className="text-xl font-bold">
               Products & Services
@@ -117,7 +116,6 @@ const RegisterExhibitor = () => {
 
           <FieldSeparator />
 
-          {/* Company Documents */}
           <FieldSet>
             <FieldLegend className="text-xl font-bold">
               Company Documents

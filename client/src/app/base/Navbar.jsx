@@ -16,7 +16,9 @@ const Navbar = () => {
                 <summary>Parent</summary>
                 <ul className="bg-base-100 rounded-t-none p-2">
                   <li><a>Link 1</a></li>
-                  <li><a>Link 2</a></li>
+                  <li><a>Link 3</a></li>
+                  <li><a>Link 4</a></li>
+                  <li><a>Link 5</a></li>
                 </ul>
               </details>
             </li>

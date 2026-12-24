@@ -1,11 +1,10 @@
-import { AppSidebar } from "@/components/app-sidebar"
-
 import { SiteHeader } from "@/components/site-header"
 import {
   SidebarInset,
   SidebarProvider,
 } from "@/components/ui/sidebar"
 import { Outlet } from "react-router-dom"
+import { AppSidebarAdmin } from "../components/app-sidebar-admin"
 
 
 function DashboardLayout() {
@@ -18,7 +17,7 @@ function DashboardLayout() {
         }
       }
     >
-      <AppSidebar variant="inset" />
+      <AppSidebarAdmin variant="inset" />
       <SidebarInset>
         <SiteHeader />
         <div className="flex flex-1 flex-col">

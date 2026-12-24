@@ -1,9 +1,15 @@
 import React from 'react'
+import Hero from '../blocks/Hero'
+
+
 
 const LandingScreen = () => {
   return (
     <>
-      <div>LandingScreen</div>
+      <>
+        <Hero />
+     
+      </>
     </>
   )
 }

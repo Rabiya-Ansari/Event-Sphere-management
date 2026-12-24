@@ -1,5 +1,5 @@
-
 import * as React from "react"
+import { Link } from "react-router-dom"
 
 import { NavDocuments } from "@/components/nav-documents"
 import { NavMain } from "@/components/nav-main"
@@ -18,87 +18,61 @@ import {
 
 import {
   LayoutDashboard,
-  CalendarDays,
-  Map,
+  Building2,
+  FileText,
   Store,
-  Users,
-  ClipboardCheck,
-  BarChart3,
+  Map,
   MessageSquare,
   Settings,
   CircleHelp,
-  Search,
   Globe,
-  FileText,
-  Ticket,
-  Building2,
   Command,
 } from "lucide-react"
 
 const data = {
   user: {
-    name: "Admin",
-    email: "admin@eventsphere.com",
-    avatar: "/avatars/admin.jpg",
+    name: "Exhibitor",
+    email: "exhibitor@example.com",
+    avatar: "/avatars/exhibitor.jpg",
   },
 
   navMain: [
     {
       title: "Dashboard",
-      url: "/admin/dashboard",
+      url: "/portal/exhibitor",
       icon: <LayoutDashboard />,
     },
     {
-      title: "Expo Management",
-      url: "/admin/expos",
+      title: "Company Profile",
+      url: "/portal/exhibitor/profile",
       icon: <Building2 />,
     },
     {
-      title: "Floor Plan",
-      url: "/admin/floor-plan",
-      icon: <Map />,
+      title: "Expo Applications",
+      url: "/portal/exhibitor/applications",
+      icon: <FileText />,
     },
     {
-      title: "Booth Management",
-      url: "/admin/booths",
+      title: "Booth Selection",
+      url: "/portal/exhibitor/booth-selection",
       icon: <Store />,
     },
     {
-      title: "Exhibitors",
-      url: "/admin/exhibitors",
-      icon: <Users />,
+      title: "Floor Plan",
+      url: "/portal/exhibitor/floor-plan",
+      icon: <Map />,
     },
     {
-      title: "Applications",
-      url: "/admin/applications",
-      icon: <ClipboardCheck />,
-    },
-    {
-      title: "Schedule Builder",
-      url: "/admin/schedule",
-      icon: <CalendarDays />,
-    },
-    {
-      title: "Attendees",
-      url: "/admin/attendees",
-      icon: <Ticket />,
+      title: "Communication",
+      url: "/portal/exhibitor/communication",
+      icon: <MessageSquare />,
     },
   ],
 
   documents: [
     {
-      name: "Analytics & Reports",
-      url: "/admin/analytics",
-      icon: <BarChart3 />,
-    },
-    {
-      name: "Feedback",
-      url: "/admin/feedback",
-      icon: <MessageSquare />,
-    },
-    {
-      name: "Documentation",
-      url: "/admin/documentation",
+      name: "Company Documents",
+      url: "/portal/exhibitor/documents",
       icon: <FileText />,
     },
   ],
@@ -106,63 +80,51 @@ const data = {
   navSecondary: [
     {
       title: "Settings",
-      url: "/admin/settings",
+      url: "/portal/exhibitor/settings",
       icon: <Settings />,
     },
     {
       title: "Get Help",
-      url: "/admin/help",
+      url: "/portal/exhibitor/help",
       icon: <CircleHelp />,
-    },
-    {
-      title: "Search",
-      url: "/admin/search",
-      icon: <Search />,
     },
     {
       title: "Website",
       url: "/",
-      icon: <Globe /> ,
+      icon: <Globe />,
     },
-    
   ],
 }
 
-export function AppSidebar({ ...props }) {
+export function AppSidebarExhibitor({ ...props }) {
   return (
     <Sidebar collapsible="offcanvas" {...props}>
-
+      {/* Header */}
       <SidebarHeader>
         <SidebarMenu>
           <SidebarMenuItem>
             <SidebarMenuButton
               className="data-[slot=sidebar-menu-button]:p-1.5!"
-              render={<a href="/admin/dashboard" />}
+              render={<Link to="/portal/exhibitor" />}
             >
               <Command className="size-5!" />
-              <span className="text-base font-bold">
-                EventSphere
-              </span>
+              <span className="text-base font-bold">EventSphere</span>
             </SidebarMenuButton>
           </SidebarMenuItem>
         </SidebarMenu>
       </SidebarHeader>
 
+      {/* Content */}
       <SidebarContent>
         <NavMain items={data.navMain} />
-
         <NavDocuments items={data.documents} />
-
-        <NavSecondary
-          items={data.navSecondary}
-          className="mt-auto"
-        />
+        <NavSecondary items={data.navSecondary} className="mt-auto" />
       </SidebarContent>
 
+      {/* Footer */}
       <SidebarFooter>
         <NavUser user={data.user} />
       </SidebarFooter>
-
     </Sidebar>
   )
 }
