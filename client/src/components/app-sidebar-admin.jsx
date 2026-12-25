@@ -26,7 +26,6 @@ import {
   BarChart3,
   MessageSquare,
   Settings,
-  CircleHelp,
   Search,
   Globe,
   FileText,
@@ -108,11 +107,6 @@ const data = {
       title: "Settings",
       url: "/portal/settings",
       icon: <Settings />,
-    },
-    {
-      title: "Get Help",
-      url: "/portal/help",
-      icon: <CircleHelp />,
     },
     {
       title: "Search",

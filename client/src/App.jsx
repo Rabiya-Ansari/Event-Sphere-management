@@ -18,7 +18,6 @@ import AnalyticsReports from './app/pages/portal/AnalyticsReports'
 import Feedback from './app/pages/portal/Feedback'
 import Documentation from './app/pages/portal/Documentation'
 import AdminSettings from './app/pages/portal/AdminSettings'
-import AdminHelp from './app/pages/portal/AdminHelp'
 import AdminSearch from './app/pages/portal/AdminSearch'
 
 import BoothSelection from './app/pages/portal/exibitor/BoothSelection'
@@ -54,7 +53,6 @@ const App = () => {
           <Route path="feedback" element={<Feedback />} />
           <Route path="documentation" element={<Documentation />} />
           <Route path="settings" element={<AdminSettings />} />
-          <Route path="help" element={<AdminHelp />} />
           <Route path="search" element={<AdminSearch />} />
 
 
