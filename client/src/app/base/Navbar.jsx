@@ -26,6 +26,8 @@ const Navbar = () => {
             <NavigationMenuItem>
               <NavigationMenuLink asChild className={navigationMenuTriggerStyle()}>
                 <Link to="/">Home</Link>
+                <Link >About</Link>
+                <Link to="/contact">Contact</Link>
               </NavigationMenuLink>
             </NavigationMenuItem>
 
