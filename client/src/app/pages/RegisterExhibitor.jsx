@@ -20,7 +20,7 @@ const RegisterExhibitor = () => {
   }
 
   return (
-    <div className="w-full max-w-2xl mx-auto p-6">
+    <div className="w-full max-w-2xl mx-auto py-10">
 
       <form onSubmit={handleSubmit} className="space-y-6">
 

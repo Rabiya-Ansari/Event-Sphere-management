@@ -1,104 +1,193 @@
-import { motion, useTransform, useScroll } from "motion/react";
-import { useRef } from "react";
+import React from "react";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+
+const events = [
+  {
+    id: 1,
+    title: "TechConnect Expo 2027",
+    theme: "AI & Cloud Computing",
+    date: "Feb 15, 2027",
+    location: "Karachi Expo Centre, Hall 1",
+    booths: "42/50 Booths Booked",
+    status: "Upcoming",
+  },
+  {
+    id: 2,
+    title: "GreenEnergy Trade Show",
+    theme: "Renewable Energy",
+    date: "Mar 10, 2027",
+    location: "Lahore International Expo",
+    booths: "30/40 Booths Booked",
+    status: "Registration Open",
+  },
+  {
+    id: 3,
+    title: "Retail & E-Commerce Summit",
+    theme: "Digital Commerce",
+    date: "Apr 05, 2027",
+    location: "Islamabad Convention Centre",
+    booths: "25/35 Booths Booked",
+    status: "Upcoming",
+  },
+];
 
 const Events = () => {
   return (
-    <div className="bg-neutral-800">
-      <div className="flex h-48 items-center justify-center">
-        <span className="font-semibold uppercase text-neutral-500">
-          Scroll down
-        </span>
-      </div>
-      <HorizontalScrollCarousel />
-      <div className="flex h-48 items-center justify-center">
-        <span className="font-semibold uppercase text-neutral-500">
-          Scroll up
-        </span>
-      </div>
-    </div>
-  );
-};
+    <section id="events" className="py-16 md:py-24">
+      <div className="container mx-auto px-4 space-y-10">
+        {/* Heading */}
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div className="space-y-2">
+            <h2 className="text-3xl font-bold tracking-tight">
+              Upcoming Expos & Events
+            </h2>
+            <p className="text-muted-foreground">
+              Explore trade shows, conferences, and networking opportunities.
+            </p>
+          </div>
+          <Button variant="outline">View All Expos</Button>
+        </div>
 
-const HorizontalScrollCarousel = () => {
-  const targetRef = useRef(null);
-  const { scrollYProgress } = useScroll({
-    target: targetRef,
-  });
-
-  const x = useTransform(scrollYProgress, [0, 1], ["1%", "-95%"]);
-
-  return (
-    <section ref={targetRef} className="relative h-[300vh] bg-neutral-900">
-      <div className="sticky top-0 flex h-screen items-center overflow-hidden">
-        <motion.div style={{ x }} className="flex gap-4">
-          {cards.map((card) => {
-            return <Card card={card} key={card.id} />;
-          })}
-        </motion.div>
+        {/* Event Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {events.map((event) => (
+            <Card key={event.id} className="flex flex-col">
+              <CardHeader>
+                <div className="flex items-center justify-between gap-2 mb-2">
+                  <Badge variant="secondary">{event.theme}</Badge>
+                  <Badge variant="outline">{event.status}</Badge>
+                </div>
+                <CardTitle className="text-xl">{event.title}</CardTitle>
+                <CardDescription>{event.location}</CardDescription>
+              </CardHeader>
+              <CardContent className="flex-1 space-y-1.5 text-sm text-muted-foreground">
+                <div>
+                  <span className="font-medium text-foreground">Date:</span>{" "}
+                  {event.date}
+                </div>
+                <div>
+                  <span className="font-medium text-foreground">Capacity:</span>{" "}
+                  {event.booths}
+                </div>
+              </CardContent>
+              <CardFooter className="gap-2">
+                <Button className="flex-1">Register</Button>
+                <Button variant="outline" className="flex-1">
+                  Details
+                </Button>
+              </CardFooter>
+            </Card>
+          ))}
+        </div>
       </div>
     </section>
   );
 };
 
-const Card = ({ card }) => {
-  return (
-    <div
-      key={card.id}
-      className="group relative h-[450px] w-[450px] overflow-hidden bg-neutral-200"
-    >
-      <div
-        style={{
-          backgroundImage: `url(${card.url})`,
-          backgroundSize: "cover",
-          backgroundPosition: "center",
-        }}
-        className="absolute inset-0 z-0 transition-transform duration-300 group-hover:scale-110"
-      ></div>
-      <div className="absolute inset-0 z-10 grid place-content-center">
-        <p className="bg-gradient-to-br from-white/20 to-white/0 p-8 text-6xl font-black uppercase text-white backdrop-blur-lg">
-          {card.title}
-        </p>
-      </div>
-    </div>
-  );
-};
-
 export default Events;
 
-const cards = [
-  {
-    url: "/imgs/abstract/1.jpg",
-    title: "Title 1",
-    id: 1,
-  },
-  {
-    url: "/imgs/abstract/2.jpg",
-    title: "Title 2",
-    id: 2,
-  },
-  {
-    url: "/imgs/abstract/3.jpg",
-    title: "Title 3",
-    id: 3,
-  },
-  {
-    url: "/imgs/abstract/4.jpg",
-    title: "Title 4",
-    id: 4,
-  },
-  {
-    url: "/imgs/abstract/5.jpg",
-    title: "Title 5",
-    id: 5,
-  },
-  {
-    url: "/imgs/abstract/6.jpg",
-    title: "Title 6",
-    id: 6,
-  },
-  {
-    url: "/imgs/abstract/7.jpg",
-    title: "Title 7",
-    id: 7,
-  },
-];
+// import React from "react";
+// import {
+//   Card,
+//   CardContent,
+//   CardDescription,
+//   CardFooter,
+//   CardHeader,
+//   CardTitle,
+// } from "@/components/ui/card";
+// import { Button } from "@/components/ui/button";
+// import { Badge } from "@/components/ui/badge";
+
+// const events = [
+//   {
+//     id: 1,
+//     title: "TechConnect Expo 2027",
+//     theme: "AI & Cloud Computing",
+//     date: "Feb 15, 2027",
+//     location: "Karachi Expo Centre, Hall 1",
+//     booths: "42/50 Booths Booked",
+//     status: "Upcoming",
+//   },
+//   {
+//     id: 2,
+//     title: "GreenEnergy Trade Show",
+//     theme: "Renewable Energy",
+//     date: "Mar 10, 2027",
+//     location: "Lahore International Expo",
+//     booths: "30/40 Booths Booked",
+//     status: "Registration Open",
+//   },
+//   {
+//     id: 3,
+//     title: "Retail & E-Commerce Summit",
+//     theme: "Digital Commerce",
+//     date: "Apr 05, 2027",
+//     location: "Islamabad Convention Centre",
+//     booths: "25/35 Booths Booked",
+//     status: "Upcoming",
+//   },
+// ];
+
+// const Events = () => {
+//   return (
+//     <section id="events" className="py-16 md:py-24">
+//       <div className="container mx-auto px-4 space-y-10">
+//         {/* Heading */}
+//         <div className="flex flex-wrap items-end justify-between gap-4">
+//           <div className="space-y-2">
+//             <h2 className="text-3xl font-bold tracking-tight">
+//               Upcoming Expos & Events
+//             </h2>
+//             <p className="text-muted-foreground">
+//               Explore trade shows, conferences, and networking opportunities.
+//             </p>
+//           </div>
+//           <Button variant="outline">View All Expos</Button>
+//         </div>
+
+//         {/* Event Cards */}
+//         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+//           {events.map((event) => (
+//             <Card key={event.id} className="flex flex-col">
+//               <CardHeader>
+//                 <div className="flex items-center justify-between gap-2 mb-2">
+//                   <Badge variant="secondary">{event.theme}</Badge>
+//                   <Badge variant="outline">{event.status}</Badge>
+//                 </div>
+//                 <CardTitle className="text-xl">{event.title}</CardTitle>
+//                 <CardDescription>{event.location}</CardDescription>
+//               </CardHeader>
+//               <CardContent className="flex-1 space-y-1.5 text-sm text-muted-foreground">
+//                 <div>
+//                   <span className="font-medium text-foreground">Date:</span>{" "}
+//                   {event.date}
+//                 </div>
+//                 <div>
+//                   <span className="font-medium text-foreground">Capacity:</span>{" "}
+//                   {event.booths}
+//                 </div>
+//               </CardContent>
+//               <CardFooter className="gap-2">
+//                 <Button className="flex-1">Register</Button>
+//                 <Button variant="outline" className="flex-1">
+//                   Details
+//                 </Button>
+//               </CardFooter>
+//             </Card>
+//           ))}
+//         </div>
+//       </div>
+//     </section>
+//   );
+// };
+
+// export default Events;

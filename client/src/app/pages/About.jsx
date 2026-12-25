@@ -1,160 +1,81 @@
 import React from "react";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import {
-  Building2,
-  CalendarCheck,
-  LayoutGrid,
-  Radio,
-  ShieldCheck,
-  Users,
-  ArrowRight,
-} from "lucide-react";
 
-const roleHighlights = [
+const stats = [
+  { label: "Expos Hosted", value: "50+" },
+  { label: "Verified Exhibitors", value: "1,200+" },
+  { label: "Registered Attendees", value: "25,000+" },
+  { label: "Partner Cities", value: "12" },
+];
+
+const features = [
   {
     title: "For Organizers",
-    icon: LayoutGrid,
     description:
-      "Create and manage large-scale expos, allocate interactive booth floor plans, approve exhibitor applications, and track live analytics.",
+      "Create expos, allocate booths on interactive floor plans, build schedules, and track real-time analytics from one dashboard.",
   },
   {
     title: "For Exhibitors",
-    icon: Building2,
     description:
-      "Register company profiles, reserve preferred booth spaces on the floor plan, showcase products, and collaborate with organizers.",
+      "Apply online, reserve preferred booths, upload company profiles and catalogs, and connect with organizers and neighboring brands.",
   },
   {
     title: "For Attendees",
-    icon: Users,
     description:
-      "Explore event schedules, search exhibitors by category, bookmark sessions, and get real-time reminders and floor updates.",
-  },
-];
-
-const corePillars = [
-  {
-    icon: Radio,
-    label: "Real-Time Event Sync",
-    detail: "Instant updates across schedules, booth allocations, and announcements.",
-  },
-  {
-    icon: CalendarCheck,
-    label: "Automated Workflows",
-    detail: "Replaces manual registration and disjointed communication channels.",
-  },
-  {
-    icon: ShieldCheck,
-    label: "Role-Based & Secure",
-    detail: "Encrypted data handling with dedicated portals for every participant.",
+      "Discover upcoming expos, search exhibitors by category, bookmark sessions, and get real-time schedule updates.",
   },
 ];
 
 const About = () => {
   return (
-    <section id="about" className="w-full bg-background py-20">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        {/* Top Header & Story */}
-        <div className="grid gap-12 lg:grid-cols-12 lg:items-center">
-          <div className="space-y-6 lg:col-span-7">
-            <Badge variant="secondary" className="px-3 py-1 text-xs font-medium">
-              About EventSphere Management
-            </Badge>
-
-            <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-              Modernizing Large-Scale Expos and Trade Shows
-            </h2>
-
-            <p className="text-base leading-relaxed text-muted-foreground">
-              Traditional expo management often suffers from manual registration
-              systems, fragmented communication, and delayed event updates.{" "}
-              <span className="font-medium text-foreground">
-                EventSphere Management
-              </span>{" "}
-              bridges that gap with a unified digital ecosystem designed for
-              seamless coordination across every stage of an event.
-            </p>
-
-            <p className="text-base leading-relaxed text-muted-foreground">
-              Built for speed, reliability, and intuitive navigation, our
-              platform connects organizers, exhibitors, and attendees in real
-              time—turning complex trade shows into effortless experiences.
-            </p>
-
-            <div className="flex flex-wrap gap-3 pt-2">
-              <Button className="gap-2">
-                Explore Events <ArrowRight className="h-4 w-4" />
-              </Button>
-              <Button variant="outline">Become an Exhibitor</Button>
-            </div>
-          </div>
-
-          {/* Right Column: Key System Pillars */}
-          <div className="space-y-4 lg:col-span-5">
-            {corePillars.map((pillar) => {
-              const Icon = pillar.icon;
-              return (
-                <Card
-                  key={pillar.label}
-                  className="border-border/60 bg-card/60 shadow-sm"
-                >
-                  <CardContent className="flex items-start gap-4 p-5">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-border bg-muted">
-                      <Icon className="h-5 w-5 text-foreground" />
-                    </div>
-                    <div className="space-y-1">
-                      <h3 className="text-sm font-semibold text-foreground">
-                        {pillar.label}
-                      </h3>
-                      <p className="text-sm text-muted-foreground">
-                        {pillar.detail}
-                      </p>
-                    </div>
-                  </CardContent>
-                </Card>
-              );
-            })}
-          </div>
+    <section id="about" className="py-16 md:py-24 bg-muted/30">
+      <div className="container mx-auto px-4 space-y-14">
+        {/* Heading */}
+        <div className="max-w-2xl mx-auto text-center space-y-3">
+          <h2 className="text-3xl font-bold tracking-tight">
+            Why Choose EventSphere?
+          </h2>
+          <p className="text-muted-foreground">
+            Traditional expos rely on manual registrations and scattered
+            communication. EventSphere brings organizers, exhibitors, and
+            attendees together in one seamless platform.
+          </p>
         </div>
 
-        {/* Bottom Grid: Three User Portals */}
-        <div className="mt-16 border-t border-border pt-14">
-          <div className="mb-8 text-center">
-            <h3 className="text-xl font-semibold tracking-tight text-foreground sm:text-2xl">
-              One Platform, Three Tailored Experiences
-            </h3>
-            <p className="mt-2 text-sm text-muted-foreground">
-              Purpose-built tools for everyone involved in the expo lifecycle.
-            </p>
-          </div>
+        {/* Stats Strip */}
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          {stats.map((item) => (
+            <Card key={item.label} className="text-center">
+              <CardContent className="pt-6">
+                <div className="text-3xl font-bold tracking-tight">
+                  {item.value}
+                </div>
+                <p className="text-sm text-muted-foreground mt-1">
+                  {item.label}
+                </p>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
 
-          <div className="grid gap-6 md:grid-cols-3">
-            {roleHighlights.map((role) => {
-              const Icon = role.icon;
-              return (
-                <Card
-                  key={role.title}
-                  className="border-border/60 bg-card transition-shadow hover:shadow-md"
-                >
-                  <CardHeader className="pb-3">
-                    <div className="mb-3 flex h-11 w-11 items-center justify-center rounded-lg border border-border bg-muted">
-                      <Icon className="h-5 w-5 text-foreground" />
-                    </div>
-                    <CardTitle className="text-lg">{role.title}</CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <p className="text-sm leading-relaxed text-muted-foreground">
-                      {role.description}
-                    </p>
-                  </CardContent>
-                </Card>
-              );
-            })}
-          </div>
+        {/* Role-based Feature Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {features.map((feature) => (
+            <Card key={feature.title}>
+              <CardHeader>
+                <CardTitle className="text-lg">{feature.title}</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-sm text-muted-foreground leading-relaxed">
+                  {feature.description}
+                </p>
+              </CardContent>
+            </Card>
+          ))}
         </div>
       </div>
     </section>
   );
-}
+};
+
 export default About;

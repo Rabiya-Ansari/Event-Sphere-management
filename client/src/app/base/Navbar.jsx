@@ -82,6 +82,7 @@ const Navbar = () => {
             <NavigationMenuItem>
               <NavigationMenuLink asChild className={navigationMenuTriggerStyle()}>
                 <Link to="/portal">Dashboard</Link>
+                <Link to="/login">Login</Link>
               </NavigationMenuLink>
             </NavigationMenuItem>
           </NavigationMenuList>
