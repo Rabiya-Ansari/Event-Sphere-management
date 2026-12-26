@@ -31,8 +31,8 @@ const Navbar = () => {
               </NavigationMenuLink>
             </NavigationMenuItem>
 
-            {/* Dropdown Menu (Parent) */}
-            <NavigationMenuItem>
+            
+            {/* <NavigationMenuItem>
               <NavigationMenuTrigger>Portals</NavigationMenuTrigger>
               <NavigationMenuContent>
                 <ul className="grid w-[220px] gap-1 p-2">
@@ -78,7 +78,7 @@ const Navbar = () => {
                   </li>
                 </ul>
               </NavigationMenuContent>
-            </NavigationMenuItem>
+            </NavigationMenuItem> */}
 
             {/* Dashboard Link */}
             <NavigationMenuItem>

@@ -33,7 +33,7 @@ const statusStyles = {
 const BoothSelection = () => {
   return (
     <div className="space-y-6">
-      {/* Page Title */}
+
       <div>
         <h1 className="text-2xl font-bold tracking-tight">Booth Selection</h1>
         <p className="text-sm text-muted-foreground">

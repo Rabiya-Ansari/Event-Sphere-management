@@ -83,16 +83,6 @@ const data = {
       url: "/portal/exhibitor/settings",
       icon: <Settings />,
     },
-    {
-      title: "Get Help",
-      url: "/portal/exhibitor/help",
-      icon: <CircleHelp />,
-    },
-    {
-      title: "Website",
-      url: "/",
-      icon: <Globe />,
-    },
   ],
 }
 

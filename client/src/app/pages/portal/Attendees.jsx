@@ -67,7 +67,7 @@ const statusBadgeVariant = {
 const Attendees = () => {
   return (
     <div className="space-y-6">
-      {/* Page Title */}
+
       <div>
         <h1 className="text-2xl font-bold tracking-tight">Attendees</h1>
         <p className="text-sm text-muted-foreground">
@@ -94,7 +94,6 @@ const Attendees = () => {
         </Select>
       </div>
 
-      {/* Attendees Table */}
       <Card>
         <CardHeader>
           <CardTitle>Registered Attendees ({attendees.length})</CardTitle>

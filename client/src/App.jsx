@@ -18,13 +18,11 @@ import AnalyticsReports from './app/pages/portal/AnalyticsReports'
 import Feedback from './app/pages/portal/Feedback'
 import Documentation from './app/pages/portal/Documentation'
 import AdminSettings from './app/pages/portal/AdminSettings'
-import AdminSearch from './app/pages/portal/AdminSearch'
 
 import BoothSelection from './app/pages/portal/exibitor/BoothSelection'
 import Communication from './app/pages/portal/exibitor/Communication'
 import CompanyDocuments from './app/pages/portal/exibitor/CompanyDocuments'
 import CompanyProfile from './app/pages/portal/exibitor/CompanyProfile'
-import ExhibitorHelp from './app/pages/portal/exibitor/ExhibitorHelp'
 import ExhibitorSettings from './app/pages/portal/exibitor/ExhibitorSettings'
 import ExpoApplications from './app/pages/portal/exibitor/ExpoApplications'
 import ExhibitorFloorPlan from './app/pages/portal/exibitor/FloorPlan'
@@ -55,7 +53,7 @@ const App = () => {
           <Route path="feedback" element={<Feedback />} />
           <Route path="documentation" element={<Documentation />} />
           <Route path="settings" element={<AdminSettings />} />
-          <Route path="search" element={<AdminSearch />} />
+        
 
 
           <Route path='exhibitor'>
@@ -67,7 +65,6 @@ const App = () => {
             <Route path='communication' element={<Communication />} />
             <Route path='documents' element={<CompanyDocuments />} />
             <Route path='settings' element={<ExhibitorSettings />} />
-            <Route path='help' element={<ExhibitorHelp />} />
           </Route>
         </Route>
 

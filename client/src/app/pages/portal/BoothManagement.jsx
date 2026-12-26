@@ -37,7 +37,7 @@ const statusBadgeVariant = {
 const BoothManagement = () => {
   return (
     <div className="space-y-6">
-      {/* Page Title */}
+
       <div>
         <h1 className="text-2xl font-bold tracking-tight">Booth Management</h1>
         <p className="text-sm text-muted-foreground">
@@ -45,7 +45,7 @@ const BoothManagement = () => {
         </p>
       </div>
 
-      {/* Filters */}
+
       <div className="flex flex-wrap items-center gap-3">
         <Input
           placeholder="Search booth ID, zone, or exhibitor..."
@@ -64,9 +64,9 @@ const BoothManagement = () => {
         </Select>
       </div>
 
-      {/* Main Layout: Table (Left) + Form (Right) */}
+
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        {/* Booths Table */}
+
         <Card className="lg:col-span-2">
           <CardHeader>
             <CardTitle>All Booths ({booths.length})</CardTitle>
@@ -118,7 +118,7 @@ const BoothManagement = () => {
           </CardContent>
         </Card>
 
-        {/* Add / Edit Booth Form */}
+
         <Card className="h-fit">
           <CardHeader>
             <CardTitle>Add New Booth</CardTitle>

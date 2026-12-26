@@ -1,0 +1,38 @@
+server/
+├── src/
+│   ├── config/
+│   │   └── db.js
+│   │
+│   ├── models/
+│   │   ├── user.js
+│   │   ├── expo.js
+│   │   ├── booth.js
+│   │   ├── session.js
+│   │   ├── exhibitorProfile.js
+│   │   ├── exhibitorApplication.js
+│   │   ├── expoRegistration.js
+│   │   ├── sessionRegistration.js
+│   │   ├── sessionBookmark.js
+│   │   ├── message.js
+│   │   ├── notification.js
+│   │   ├── feedback.js
+│   │   └── activity.js
+│   │
+│   ├── controllers/
+│   ├── routes/
+│   ├── middleware/
+│   ├── services/
+│   ├── validators/
+│   ├── utils/
+│   ├── sockets/
+│   ├── jobs/
+│   │
+│   └── main.js
+│
+├── tests/
+├── .env
+├── .env.example
+├── .gitignore
+├── package.json
+├── package-lock.json
+└── README.md

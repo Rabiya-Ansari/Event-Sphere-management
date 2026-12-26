@@ -1,0 +1,39 @@
+server/
+│
+├── src/
+│   │
+│   ├── config/
+│   │   └── db.js
+│   │
+│   ├── models/
+│   │   ├── User.js
+│   │   ├── Expo.js
+│   │   ├── Booth.js
+│   │   └── Feedback.js
+│   │
+│   ├── controllers/
+│   │   ├── authController.js
+│   │   ├── expoController.js
+│   │   ├── boothController.js
+│   │   └── feedbackController.js   
+│   │
+│   ├── routes/
+│   │   ├── authRoutes.js
+│   │   ├── expoRoutes.js
+│   │   ├── boothRoutes.js
+│   │   └── feedbackRoutes.js
+│   │
+│   ├── middleware/
+│   │   ├── uploadMiddleware.js
+│   │   ├── authMiddleware.js
+│   │   └── errorMiddleware.js
+│   │
+│   ├── utils/
+│   │   └── generateToken.js
+│   │
+│   └── app.js
+│
+├── .env
+├── .gitignore
+├── package.json
+└── package-lock.json

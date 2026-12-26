@@ -25,7 +25,6 @@ import {
   ClipboardCheck,
   BarChart3,
   MessageSquare,
-  Settings,
   Search,
   Globe,
   FileText,
@@ -107,16 +106,6 @@ const data = {
       title: "Settings",
       url: "/portal/settings",
       icon: <Settings />,
-    },
-    {
-      title: "Search",
-      url: "/portal/search",
-      icon: <Search />,
-    },
-    {
-      title: "Website",
-      url: "/",
-      icon: <Globe />,
     },
   ],
 }
