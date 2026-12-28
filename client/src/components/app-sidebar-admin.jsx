@@ -25,8 +25,7 @@ import {
   ClipboardCheck,
   BarChart3,
   MessageSquare,
-  Search,
-  Globe,
+  Settings,
   FileText,
   Ticket,
   Building2,
@@ -118,7 +117,7 @@ export function AppSidebarAdmin({ ...props }) {
           <SidebarMenuItem>
             <SidebarMenuButton
               className="data-[slot=sidebar-menu-button]:p-1.5!"
-              render={<Link to="/portal" />}
+              render={<Link to="/" />}
             >
               <Command className="size-5!" />
               <span className="text-base font-bold">EventSphere</span>

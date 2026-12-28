@@ -13,7 +13,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 
-const initialDocs = [
+const docs = [
   {
     id: 1,
     title: "Creating & Publishing an Expo",
@@ -48,139 +48,64 @@ const initialDocs = [
   },
 ];
 
-const emptyForm = {
-  title: "",
-  category: "General",
-  content: "",
-};
-
 const Documentation = () => {
-  const [docs, setDocs] = useState(initialDocs);
-  const [search, setSearch] = useState("");
-  const [form, setForm] = useState(emptyForm);
-
-  const filteredDocs = docs.filter(
-    (doc) =>
-      doc.title.toLowerCase().includes(search.toLowerCase()) ||
-      doc.category.toLowerCase().includes(search.toLowerCase()) ||
-      doc.content.toLowerCase().includes(search.toLowerCase())
-  );
-
-  const handleAddDoc = (e) => {
-    e.preventDefault();
-    if (!form.title.trim() || !form.content.trim()) return;
-
-    const newDoc = {
-      id: Date.now(),
-      ...form,
-      updatedAt: new Date().toISOString().split("T")[0],
-    };
-
-    setDocs((prev) => [newDoc, ...prev]);
-    setForm(emptyForm);
-  };
-
-  const handleDelete = (id) => {
-    setDocs((prev) => prev.filter((doc) => doc.id !== id));
-  };
+  const [isOpen, setIsOpen] = useState(false);
 
   return (
     <div className="space-y-6">
-      {/* Page Title */}
-      <div>
-        <h1 className="text-2xl font-bold tracking-tight">Documentation</h1>
-        <p className="text-sm text-muted-foreground">
-          Access EventSphere documentation and guides.
-        </p>
-      </div>
-
-      {/* Main Layout: Guides List (Left) + Add Guide Form (Right) */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        {/* Guides & Search */}
-        <div className="lg:col-span-2 space-y-4">
-          <Input
-            placeholder="Search guides, topics, or FAQs..."
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            className="max-w-sm"
-          />
-
-          <div className="space-y-3">
-            {filteredDocs.length === 0 ? (
-              <Card>
-                <CardContent className="p-6 text-center text-sm text-muted-foreground">
-                  No documentation found.
-                </CardContent>
-              </Card>
-            ) : (
-              filteredDocs.map((doc) => (
-                <Card key={doc.id}>
-                  <CardHeader className="pb-2">
-                    <div className="flex items-start justify-between gap-2">
-                      <div className="space-y-1">
-                        <CardTitle className="text-base">{doc.title}</CardTitle>
-                        <div className="flex items-center gap-2">
-                          <Badge variant="secondary">{doc.category}</Badge>
-                          <span className="text-xs text-muted-foreground">
-                            Updated {doc.updatedAt}
-                          </span>
-                        </div>
-                      </div>
-                      <Button
-                        variant="ghost"
-                        size="sm"
-                        className="text-destructive hover:text-destructive"
-                        onClick={() => handleDelete(doc.id)}
-                      >
-                        Delete
-                      </Button>
-                    </div>
-                  </CardHeader>
-                  <CardContent>
-                    <p className="text-sm text-muted-foreground leading-relaxed">
-                      {doc.content}
-                    </p>
-                  </CardContent>
-                </Card>
-              ))
-            )}
-          </div>
+      {/* Page Title & Top-Right Action Button */}
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div>
+          <h1 className="text-2xl font-bold tracking-tight">Documentation</h1>
+          <p className="text-sm text-muted-foreground">
+            Access EventSphere documentation and guides.
+          </p>
         </div>
 
-        {/* Add Documentation Form */}
-        <Card className="h-fit">
-          <CardHeader>
-            <CardTitle>Add New Guide</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <form onSubmit={handleAddDoc} className="space-y-4">
+        <Button onClick={() => setIsOpen(true)}>+ Add New Guide</Button>
+      </div>
+
+      {/* Add New Guide Modal Box */}
+      {isOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
+          <div className="w-full max-w-[500px] rounded-lg border bg-background p-6 shadow-lg">
+            <div className="flex items-start justify-between mb-4">
+              <div>
+                <h2 className="text-lg font-semibold">Add New Guide</h2>
+                <p className="text-sm text-muted-foreground">
+                  Publish a new documentation guide or FAQ for users.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setIsOpen(false)}
+                className="text-muted-foreground hover:text-foreground text-lg leading-none"
+              >
+                ✕
+              </button>
+            </div>
+
+            <form className="space-y-4">
               <div className="space-y-1.5">
                 <Label htmlFor="title">Title</Label>
                 <Input
                   id="title"
                   placeholder="e.g. How to Export Reports"
-                  value={form.title}
-                  onChange={(e) =>
-                    setForm((prev) => ({ ...prev, title: e.target.value }))
-                  }
                   required
                 />
               </div>
 
               <div className="space-y-1.5">
                 <Label>Category</Label>
-                <Select
-                  value={form.category}
-                  onValueChange={(value) =>
-                    setForm((prev) => ({ ...prev, category: value }))
-                  }
-                >
+                <Select defaultValue="General">
                   <SelectTrigger>
                     <SelectValue placeholder="Select category" />
                   </SelectTrigger>
                   <SelectContent>
                     <SelectItem value="General">General</SelectItem>
-                    <SelectItem value="Expo Management">Expo Management</SelectItem>
+                    <SelectItem value="Expo Management">
+                      Expo Management
+                    </SelectItem>
                     <SelectItem value="Exhibitors">Exhibitors</SelectItem>
                     <SelectItem value="Floor Plan">Floor Plan</SelectItem>
                     <SelectItem value="Schedule">Schedule</SelectItem>
@@ -194,20 +119,64 @@ const Documentation = () => {
                   id="content"
                   rows={5}
                   placeholder="Write clear instructions or FAQ answer..."
-                  value={form.content}
-                  onChange={(e) =>
-                    setForm((prev) => ({ ...prev, content: e.target.value }))
-                  }
                   required
                 />
               </div>
 
-              <Button type="submit" className="w-full">
-                Publish Guide
-              </Button>
+              <div className="flex justify-end gap-2 pt-2">
+                <Button
+                  type="button"
+                  variant="outline"
+                  onClick={() => setIsOpen(false)}
+                >
+                  Cancel
+                </Button>
+                <Button type="submit">Publish Guide</Button>
+              </div>
             </form>
-          </CardContent>
-        </Card>
+          </div>
+        </div>
+      )}
+
+      {/* Search Bar */}
+      <div>
+        <Input
+          placeholder="Search guides, topics, or FAQs..."
+          className="max-w-sm"
+        />
+      </div>
+
+      {/* Full-Width Guides List */}
+      <div className="space-y-3">
+        {docs.map((doc) => (
+          <Card key={doc.id}>
+            <CardHeader className="pb-2">
+              <div className="flex items-start justify-between gap-2">
+                <div className="space-y-1">
+                  <CardTitle className="text-base">{doc.title}</CardTitle>
+                  <div className="flex items-center gap-2">
+                    <Badge variant="secondary">{doc.category}</Badge>
+                    <span className="text-xs text-muted-foreground">
+                      Updated {doc.updatedAt}
+                    </span>
+                  </div>
+                </div>
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  className="text-destructive hover:text-destructive"
+                >
+                  Delete
+                </Button>
+              </div>
+            </CardHeader>
+            <CardContent>
+              <p className="text-sm text-muted-foreground leading-relaxed">
+                {doc.content}
+              </p>
+            </CardContent>
+          </Card>
+        ))}
       </div>
     </div>
   );

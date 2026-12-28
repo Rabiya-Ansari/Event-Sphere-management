@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -21,34 +21,156 @@ import {
 } from "@/components/ui/select";
 
 const booths = [
-  { id: "A-101", zone: "Zone A", size: "10x10", price: 500, status: "Occupied", exhibitor: "TechNova Solutions" },
-  { id: "A-102", zone: "Zone A", size: "10x10", price: 500, status: "Available", exhibitor: "" },
-  { id: "A-103", zone: "Zone A", size: "10x20", price: 900, status: "Reserved", exhibitor: "GreenByte Corp" },
-  { id: "B-201", zone: "Zone B", size: "20x20", price: 1500, status: "Occupied", exhibitor: "Apex Cloud" },
-  { id: "B-202", zone: "Zone B", size: "10x10", price: 450, status: "Available", exhibitor: "" },
+  {
+    boothNumber: "A-101",
+    expo: "TechConnect Expo 2027",
+    size: "10x10",
+    status: "reserved",
+    assignedExhibitor: "65f1a9c2e4b0a12345678901",
+  },
+  {
+    boothNumber: "A-102",
+    expo: "TechConnect Expo 2027",
+    size: "10x10",
+    status: "available",
+    assignedExhibitor: "",
+  },
+  {
+    boothNumber: "A-103",
+    expo: "GreenEnergy Trade Show",
+    size: "10x20",
+    status: "reserved",
+    assignedExhibitor: "65f1a9c2e4b0a12345678902",
+  },
+  {
+    boothNumber: "B-201",
+    expo: "Retail & E-Commerce Summit",
+    size: "20x20",
+    status: "available",
+    assignedExhibitor: "",
+  },
 ];
 
 const statusBadgeVariant = {
-  Available: "outline",
-  Reserved: "secondary",
-  Occupied: "default",
+  available: "outline",
+  reserved: "secondary",
 };
 
 const BoothManagement = () => {
+  const [isOpen, setIsOpen] = useState(false);
+
   return (
     <div className="space-y-6">
+      {/* Page Title & Top-Right Action Button */}
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div>
+          <h1 className="text-2xl font-bold tracking-tight">Booth Management</h1>
+          <p className="text-sm text-muted-foreground">
+            Manage available and reserved expo booths.
+          </p>
+        </div>
 
-      <div>
-        <h1 className="text-2xl font-bold tracking-tight">Booth Management</h1>
-        <p className="text-sm text-muted-foreground">
-          Manage available and assigned expo booths.
-        </p>
+        <Button onClick={() => setIsOpen(true)}>+ Add Booth</Button>
       </div>
 
+      {/* Add New Booth Modal Box */}
+      {isOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
+          <div className="w-full max-w-[480px] rounded-lg border bg-background p-6 shadow-lg">
+            <div className="flex items-start justify-between mb-4">
+              <div>
+                <h2 className="text-lg font-semibold">Add New Booth</h2>
+                <p className="text-sm text-muted-foreground">
+                  Create a new booth space and assign it to an expo.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setIsOpen(false)}
+                className="text-muted-foreground hover:text-foreground text-lg leading-none"
+              >
+                ✕
+              </button>
+            </div>
 
+            <form className="space-y-4">
+              <div className="space-y-1.5">
+                <Label htmlFor="expo">
+                  Expo <span className="text-destructive">*</span>
+                </Label>
+                <Select required>
+                  <SelectTrigger id="expo">
+                    <SelectValue placeholder="Select expo" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="expo1">TechConnect Expo 2027</SelectItem>
+                    <SelectItem value="expo2">GreenEnergy Trade Show</SelectItem>
+                    <SelectItem value="expo3">
+                      Retail & E-Commerce Summit
+                    </SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+
+              <div className="space-y-1.5">
+                <Label htmlFor="boothNumber">Booth Number</Label>
+                <Input
+                  id="boothNumber"
+                  name="boothNumber"
+                  placeholder="e.g. C-301"
+                />
+              </div>
+
+              <div className="grid grid-cols-2 gap-3">
+                <div className="space-y-1.5">
+                  <Label htmlFor="size">Size (ft)</Label>
+                  <Input id="size" name="size" placeholder="10x10" />
+                </div>
+
+                <div className="space-y-1.5">
+                  <Label>Status</Label>
+                  <Select defaultValue="available">
+                    <SelectTrigger>
+                      <SelectValue placeholder="Select status" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="available">Available</SelectItem>
+                      <SelectItem value="reserved">Reserved</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+              </div>
+
+              <div className="space-y-1.5">
+                <Label htmlFor="assignedExhibitor">
+                  Assigned Exhibitor (User ObjectId)
+                </Label>
+                <Input
+                  id="assignedExhibitor"
+                  name="assignedExhibitor"
+                  placeholder="e.g. 65f1a9c2e4b0a12345678901"
+                />
+              </div>
+
+              <div className="flex justify-end gap-2 pt-2">
+                <Button
+                  type="button"
+                  variant="outline"
+                  onClick={() => setIsOpen(false)}
+                >
+                  Cancel
+                </Button>
+                <Button type="submit">Add Booth</Button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+
+      {/* Filters */}
       <div className="flex flex-wrap items-center gap-3">
         <Input
-          placeholder="Search booth ID, zone, or exhibitor..."
+          placeholder="Search booth number, expo, or exhibitor..."
           className="max-w-xs"
         />
         <Select>
@@ -56,122 +178,69 @@ const BoothManagement = () => {
             <SelectValue placeholder="Filter status" />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="All">All Status</SelectItem>
-            <SelectItem value="Available">Available</SelectItem>
-            <SelectItem value="Reserved">Reserved</SelectItem>
-            <SelectItem value="Occupied">Occupied</SelectItem>
+            <SelectItem value="all">All Status</SelectItem>
+            <SelectItem value="available">Available</SelectItem>
+            <SelectItem value="reserved">Reserved</SelectItem>
           </SelectContent>
         </Select>
       </div>
 
-
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-
-        <Card className="lg:col-span-2">
-          <CardHeader>
-            <CardTitle>All Booths ({booths.length})</CardTitle>
-          </CardHeader>
-          <CardContent className="p-0">
-            <Table>
-              <TableHeader>
-                <TableRow>
-                  <TableHead>Booth ID</TableHead>
-                  <TableHead>Zone</TableHead>
-                  <TableHead>Size</TableHead>
-                  <TableHead>Price</TableHead>
-                  <TableHead>Exhibitor</TableHead>
-                  <TableHead>Status</TableHead>
-                  <TableHead className="text-right">Actions</TableHead>
+      {/* Full-Width Booths Table */}
+      <Card>
+        <CardHeader>
+          <CardTitle>All Booths ({booths.length})</CardTitle>
+        </CardHeader>
+        <CardContent className="p-0">
+          <Table>
+            <TableHeader>
+              <TableRow>
+                <TableHead>Booth Number</TableHead>
+                <TableHead>Expo</TableHead>
+                <TableHead>Size</TableHead>
+                <TableHead>Assigned Exhibitor</TableHead>
+                <TableHead>Status</TableHead>
+                <TableHead className="text-right">Actions</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {booths.map((booth) => (
+                <TableRow key={booth.boothNumber}>
+                  <TableCell className="font-medium">
+                    {booth.boothNumber}
+                  </TableCell>
+                  <TableCell className="text-sm text-muted-foreground">
+                    {booth.expo}
+                  </TableCell>
+                  <TableCell className="text-sm">{booth.size} ft</TableCell>
+                  <TableCell className="text-sm font-mono text-xs">
+                    {booth.assignedExhibitor || (
+                      <span className="font-sans text-sm text-muted-foreground">
+                        Unassigned
+                      </span>
+                    )}
+                  </TableCell>
+                  <TableCell>
+                    <Badge
+                      variant={statusBadgeVariant[booth.status]}
+                      className="capitalize"
+                    >
+                      {booth.status}
+                    </Badge>
+                  </TableCell>
+                  <TableCell className="text-right space-x-2 whitespace-nowrap">
+                    <Button variant="outline" size="sm">
+                      Edit
+                    </Button>
+                    <Button variant="destructive" size="sm">
+                      Delete
+                    </Button>
+                  </TableCell>
                 </TableRow>
-              </TableHeader>
-              <TableBody>
-                {booths.map((booth) => (
-                  <TableRow key={booth.id}>
-                    <TableCell className="font-medium">{booth.id}</TableCell>
-                    <TableCell className="text-sm text-muted-foreground">
-                      {booth.zone}
-                    </TableCell>
-                    <TableCell className="text-sm">{booth.size} ft</TableCell>
-                    <TableCell className="text-sm">${booth.price}</TableCell>
-                    <TableCell className="text-sm">
-                      {booth.exhibitor || (
-                        <span className="text-muted-foreground">Unassigned</span>
-                      )}
-                    </TableCell>
-                    <TableCell>
-                      <Badge variant={statusBadgeVariant[booth.status]}>
-                        {booth.status}
-                      </Badge>
-                    </TableCell>
-                    <TableCell className="text-right space-x-2 whitespace-nowrap">
-                      <Button variant="outline" size="sm">
-                        Edit
-                      </Button>
-                      <Button variant="destructive" size="sm">
-                        Delete
-                      </Button>
-                    </TableCell>
-                  </TableRow>
-                ))}
-              </TableBody>
-            </Table>
-          </CardContent>
-        </Card>
-
-
-        <Card className="h-fit">
-          <CardHeader>
-            <CardTitle>Add New Booth</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <form className="space-y-4">
-              <div className="space-y-1.5">
-                <Label htmlFor="id">Booth ID</Label>
-                <Input id="id" placeholder="e.g. C-301" />
-              </div>
-
-              <div className="space-y-1.5">
-                <Label htmlFor="zone">Zone</Label>
-                <Input id="zone" placeholder="e.g. Zone A" />
-              </div>
-
-              <div className="grid grid-cols-2 gap-3">
-                <div className="space-y-1.5">
-                  <Label htmlFor="size">Size (ft)</Label>
-                  <Input id="size" placeholder="10x10" />
-                </div>
-                <div className="space-y-1.5">
-                  <Label htmlFor="price">Price ($)</Label>
-                  <Input id="price" type="number" placeholder="500" />
-                </div>
-              </div>
-
-              <div className="space-y-1.5">
-                <Label>Status</Label>
-                <Select>
-                  <SelectTrigger>
-                    <SelectValue placeholder="Select status" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="Available">Available</SelectItem>
-                    <SelectItem value="Reserved">Reserved</SelectItem>
-                    <SelectItem value="Occupied">Occupied</SelectItem>
-                  </SelectContent>
-                </Select>
-              </div>
-
-              <div className="space-y-1.5">
-                <Label htmlFor="exhibitor">Assigned Exhibitor</Label>
-                <Input id="exhibitor" placeholder="Leave empty if available" />
-              </div>
-
-              <Button type="submit" className="w-full">
-                Add Booth
-              </Button>
-            </form>
-          </CardContent>
-        </Card>
-      </div>
+              ))}
+            </TableBody>
+          </Table>
+        </CardContent>
+      </Card>
     </div>
   );
 };

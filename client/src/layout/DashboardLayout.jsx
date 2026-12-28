@@ -4,7 +4,8 @@ import {
   SidebarProvider,
 } from "@/components/ui/sidebar"
 import { Outlet } from "react-router-dom"
-import {AppSidebarExhibitor } from "../components/app-sidebar-exibitor"
+// import {AppSidebarExhibitor } from "../components/app-sidebar-exibitor"
+import { AppSidebarAdmin } from "../components/app-sidebar-admin"
 
 
 function DashboardLayout() {
@@ -17,7 +18,7 @@ function DashboardLayout() {
         }
       }
     >
-      <AppSidebarExhibitor variant="inset" />
+      <AppSidebarAdmin variant="inset" />
       <SidebarInset>
         <SiteHeader />
         <div className="flex flex-1 flex-col p-10">

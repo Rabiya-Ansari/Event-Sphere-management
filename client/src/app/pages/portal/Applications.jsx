@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -67,14 +67,22 @@ const statusBadgeVariant = {
 };
 
 const Applications = () => {
+  const [isReviewOpen, setIsReviewOpen] = useState(false);
+
   return (
     <div className="space-y-6">
-      {/* Page Title */}
-      <div>
-        <h1 className="text-2xl font-bold tracking-tight">Applications</h1>
-        <p className="text-sm text-muted-foreground">
-          Review and manage exhibitor applications.
-        </p>
+      {/* Page Title & Top-Right Action Button */}
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div>
+          <h1 className="text-2xl font-bold tracking-tight">Applications</h1>
+          <p className="text-sm text-muted-foreground">
+            Review and manage exhibitor applications.
+          </p>
+        </div>
+
+        <Button onClick={() => setIsReviewOpen(true)}>
+          Review Latest Application
+        </Button>
       </div>
 
       {/* Filters */}
@@ -96,62 +104,78 @@ const Applications = () => {
         </Select>
       </div>
 
-      {/* Main Layout: Table (Left) + Review Form (Right) */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        {/* Applications Table */}
-        <Card className="lg:col-span-2">
-          <CardHeader>
-            <CardTitle>Exhibitor Applications ({applications.length})</CardTitle>
-          </CardHeader>
-          <CardContent className="p-0">
-            <Table>
-              <TableHeader>
-                <TableRow>
-                  <TableHead>Company</TableHead>
-                  <TableHead>Category</TableHead>
-                  <TableHead>Submitted</TableHead>
-                  <TableHead>Status</TableHead>
-                  <TableHead className="text-right">Action</TableHead>
+      {/* Full-Width Applications Table */}
+      <Card>
+        <CardHeader>
+          <CardTitle>Exhibitor Applications ({applications.length})</CardTitle>
+        </CardHeader>
+        <CardContent className="p-0">
+          <Table>
+            <TableHeader>
+              <TableRow>
+                <TableHead>Company</TableHead>
+                <TableHead>Category</TableHead>
+                <TableHead>Submitted</TableHead>
+                <TableHead>Status</TableHead>
+                <TableHead className="text-right">Action</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {applications.map((app) => (
+                <TableRow key={app.id}>
+                  <TableCell>
+                    <div className="font-medium">{app.company}</div>
+                    <div className="text-xs text-muted-foreground">
+                      {app.contact}
+                    </div>
+                  </TableCell>
+                  <TableCell className="text-sm text-muted-foreground">
+                    {app.category}
+                  </TableCell>
+                  <TableCell className="text-sm whitespace-nowrap">
+                    {app.submittedAt}
+                  </TableCell>
+                  <TableCell>
+                    <Badge variant={statusBadgeVariant[app.status]}>
+                      {app.status}
+                    </Badge>
+                  </TableCell>
+                  <TableCell className="text-right">
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={() => setIsReviewOpen(true)}
+                    >
+                      Review
+                    </Button>
+                  </TableCell>
                 </TableRow>
-              </TableHeader>
-              <TableBody>
-                {applications.map((app) => (
-                  <TableRow key={app.id}>
-                    <TableCell>
-                      <div className="font-medium">{app.company}</div>
-                      <div className="text-xs text-muted-foreground">
-                        {app.contact}
-                      </div>
-                    </TableCell>
-                    <TableCell className="text-sm text-muted-foreground">
-                      {app.category}
-                    </TableCell>
-                    <TableCell className="text-sm whitespace-nowrap">
-                      {app.submittedAt}
-                    </TableCell>
-                    <TableCell>
-                      <Badge variant={statusBadgeVariant[app.status]}>
-                        {app.status}
-                      </Badge>
-                    </TableCell>
-                    <TableCell className="text-right">
-                      <Button variant="outline" size="sm">
-                        Review
-                      </Button>
-                    </TableCell>
-                  </TableRow>
-                ))}
-              </TableBody>
-            </Table>
-          </CardContent>
-        </Card>
+              ))}
+            </TableBody>
+          </Table>
+        </CardContent>
+      </Card>
 
-        {/* Application Review & Booth Assignment Form */}
-        <Card className="h-fit">
-          <CardHeader>
-            <CardTitle>Review Application</CardTitle>
-          </CardHeader>
-          <CardContent>
+      {/* Review Application Modal Box */}
+      {isReviewOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
+          <div className="w-full max-w-[480px] rounded-lg border bg-background p-6 shadow-lg">
+            <div className="flex items-start justify-between mb-4">
+              <div>
+                <h2 className="text-lg font-semibold">Review Application</h2>
+                <p className="text-sm text-muted-foreground">
+                  Approve or reject the application and assign a booth.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setIsReviewOpen(false)}
+                className="text-muted-foreground hover:text-foreground text-lg leading-none"
+              >
+                ✕
+              </button>
+            </div>
+
             <form className="space-y-4">
               <div className="rounded-lg bg-muted p-3 space-y-1 text-sm">
                 <div className="font-semibold">Nexa Robotics</div>
@@ -191,7 +215,7 @@ const Applications = () => {
                 />
               </div>
 
-              <div className="flex gap-2">
+              <div className="flex gap-2 pt-2">
                 <Button type="submit" className="flex-1">
                   Approve
                 </Button>
@@ -200,9 +224,9 @@ const Applications = () => {
                 </Button>
               </div>
             </form>
-          </CardContent>
-        </Card>
-      </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

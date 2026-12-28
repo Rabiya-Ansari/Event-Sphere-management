@@ -1,32 +1,50 @@
-import React from "react";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import React, { useState } from "react";
+import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Calendar, Clock, MapPin, Mic, Plus, Trash2 } from "lucide-react";
 
 const ScheduleBuilder = () => {
+  const [isOpen, setIsOpen] = useState(false);
+
   return (
     <div className="space-y-6">
-      {/* Page Title */}
-      <div>
-        <h1 className="text-2xl font-bold tracking-tight">Schedule Builder</h1>
-        <p className="text-sm text-muted-foreground">
-          Create and manage expo schedules, speaker sessions, and hall timings.
-        </p>
+      {/* Page Title & Top-Right Action Button */}
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div>
+          <h1 className="text-2xl font-bold tracking-tight">Schedule Builder</h1>
+          <p className="text-sm text-muted-foreground">
+            Create and manage expo schedules, speaker sessions, and hall timings.
+          </p>
+        </div>
+
+        <Button onClick={() => setIsOpen(true)}>
+          <Plus className="w-4 h-4 mr-2" />
+          Add New Session
+        </Button>
       </div>
 
-      {/* Main Content Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        {/* Left Column: Add New Session Form */}
-        <Card className="lg:col-span-1 h-fit">
-          <CardHeader>
-            <CardTitle className="text-lg">Add New Session</CardTitle>
-            <CardDescription>
-              Assign a speaker, time slot, and venue for an expo.
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
+      {/* Add New Session Modal Box */}
+      {isOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
+          <div className="w-full max-w-[500px] max-h-[90vh] overflow-y-auto rounded-lg border bg-background p-6 shadow-lg">
+            <div className="flex items-start justify-between mb-4">
+              <div>
+                <h2 className="text-lg font-semibold">Add New Session</h2>
+                <p className="text-sm text-muted-foreground">
+                  Assign a speaker, time slot, and venue for an expo.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setIsOpen(false)}
+                className="text-muted-foreground hover:text-foreground text-lg leading-none"
+              >
+                ✕
+              </button>
+            </div>
+
             <form className="space-y-4">
               <div className="space-y-1.5">
                 <label className="text-sm font-medium">Select Expo</label>
@@ -79,123 +97,127 @@ const ScheduleBuilder = () => {
                 <Input placeholder="e.g. Hall B - Stage 1" />
               </div>
 
-              <Button type="button" className="w-full">
-                <Plus className="w-4 h-4 mr-2" />
-                Add to Schedule
-              </Button>
+              <div className="flex justify-end gap-2 pt-2">
+                <Button
+                  type="button"
+                  variant="outline"
+                  onClick={() => setIsOpen(false)}
+                >
+                  Cancel
+                </Button>
+                <Button type="submit">Add to Schedule</Button>
+              </div>
             </form>
-          </CardContent>
-        </Card>
-
-        {/* Right Column: Scheduled Sessions List */}
-        <div className="lg:col-span-2 space-y-4">
-          {/* Filter Bar */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border rounded-xl p-4 bg-card">
-            <div>
-              <h3 className="font-semibold">Scheduled Sessions</h3>
-              <p className="text-xs text-muted-foreground">
-                Showing 2 sessions
-              </p>
-            </div>
-            <select className="h-9 rounded-md border border-input bg-background px-3 text-sm">
-              <option>All Expos</option>
-              <option>Tech & Innovation Expo 2026</option>
-              <option>Startup & FinTech Summit</option>
-            </select>
           </div>
+        </div>
+      )}
 
-          {/* Static Session Cards */}
-          <div className="space-y-3">
-            {/* Session 1 */}
-            <Card>
-              <CardContent className="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div className="space-y-2">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <Badge variant="secondary">Keynote</Badge>
-                    <span className="text-xs font-medium text-muted-foreground">
-                      Tech & Innovation Expo 2026
-                    </span>
-                  </div>
+      {/* Full-Width Scheduled Sessions Section */}
+      <div className="space-y-4">
+        {/* Filter Bar */}
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border rounded-xl p-4 bg-card">
+          <div>
+            <h3 className="font-semibold">Scheduled Sessions</h3>
+            <p className="text-xs text-muted-foreground">Showing 2 sessions</p>
+          </div>
+          <select className="h-9 rounded-md border border-input bg-background px-3 text-sm">
+            <option>All Expos</option>
+            <option>Tech & Innovation Expo 2026</option>
+            <option>Startup & FinTech Summit</option>
+          </select>
+        </div>
 
-                  <h4 className="font-semibold text-base">
-                    Opening Keynote: Future of AI in Enterprise
-                  </h4>
-
-                  <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground">
-                    <span className="flex items-center gap-1">
-                      <Mic className="w-3.5 h-3.5" />
-                      Dr. Ayesha Tariq
-                    </span>
-                    <span className="flex items-center gap-1">
-                      <Calendar className="w-3.5 h-3.5" />
-                      2026-03-15
-                    </span>
-                    <span className="flex items-center gap-1">
-                      <Clock className="w-3.5 h-3.5" />
-                      10:00 - 11:00
-                    </span>
-                    <span className="flex items-center gap-1">
-                      <MapPin className="w-3.5 h-3.5" />
-                      Main Auditorium - Hall A
-                    </span>
-                  </div>
+        {/* Static Session Cards */}
+        <div className="space-y-3">
+          {/* Session 1 */}
+          <Card>
+            <CardContent className="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div className="space-y-2">
+                <div className="flex flex-wrap items-center gap-2">
+                  <Badge variant="secondary">Keynote</Badge>
+                  <span className="text-xs font-medium text-muted-foreground">
+                    Tech & Innovation Expo 2026
+                  </span>
                 </div>
 
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  className="text-destructive hover:text-destructive shrink-0 self-end sm:self-center"
-                >
-                  <Trash2 className="w-4 h-4" />
-                </Button>
-              </CardContent>
-            </Card>
+                <h4 className="font-semibold text-base">
+                  Opening Keynote: Future of AI in Enterprise
+                </h4>
 
-            {/* Session 2 */}
-            <Card>
-              <CardContent className="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div className="space-y-2">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <Badge variant="secondary">Workshop</Badge>
-                    <span className="text-xs font-medium text-muted-foreground">
-                      Tech & Innovation Expo 2026
-                    </span>
-                  </div>
+                <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground">
+                  <span className="flex items-center gap-1">
+                    <Mic className="w-3.5 h-3.5" />
+                    Dr. Ayesha Tariq
+                  </span>
+                  <span className="flex items-center gap-1">
+                    <Calendar className="w-3.5 h-3.5" />
+                    2026-03-15
+                  </span>
+                  <span className="flex items-center gap-1">
+                    <Clock className="w-3.5 h-3.5" />
+                    10:00 - 11:00
+                  </span>
+                  <span className="flex items-center gap-1">
+                    <MapPin className="w-3.5 h-3.5" />
+                    Main Auditorium - Hall A
+                  </span>
+                </div>
+              </div>
 
-                  <h4 className="font-semibold text-base">
-                    Building Scalable Cloud Architectures
-                  </h4>
+              <Button
+                variant="ghost"
+                size="icon"
+                className="text-destructive hover:text-destructive shrink-0 self-end sm:self-center"
+              >
+                <Trash2 className="w-4 h-4" />
+              </Button>
+            </CardContent>
+          </Card>
 
-                  <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground">
-                    <span className="flex items-center gap-1">
-                      <Mic className="w-3.5 h-3.5" />
-                      Bilal Ahmed
-                    </span>
-                    <span className="flex items-center gap-1">
-                      <Calendar className="w-3.5 h-3.5" />
-                      2026-03-15
-                    </span>
-                    <span className="flex items-center gap-1">
-                      <Clock className="w-3.5 h-3.5" />
-                      11:30 - 12:30
-                    </span>
-                    <span className="flex items-center gap-1">
-                      <MapPin className="w-3.5 h-3.5" />
-                      Workshop Room 2
-                    </span>
-                  </div>
+          {/* Session 2 */}
+          <Card>
+            <CardContent className="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div className="space-y-2">
+                <div className="flex flex-wrap items-center gap-2">
+                  <Badge variant="secondary">Workshop</Badge>
+                  <span className="text-xs font-medium text-muted-foreground">
+                    Tech & Innovation Expo 2026
+                  </span>
                 </div>
 
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  className="text-destructive hover:text-destructive shrink-0 self-end sm:self-center"
-                >
-                  <Trash2 className="w-4 h-4" />
-                </Button>
-              </CardContent>
-            </Card>
-          </div>
+                <h4 className="font-semibold text-base">
+                  Building Scalable Cloud Architectures
+                </h4>
+
+                <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground">
+                  <span className="flex items-center gap-1">
+                    <Mic className="w-3.5 h-3.5" />
+                    Bilal Ahmed
+                  </span>
+                  <span className="flex items-center gap-1">
+                    <Calendar className="w-3.5 h-3.5" />
+                    2026-03-15
+                  </span>
+                  <span className="flex items-center gap-1">
+                    <Clock className="w-3.5 h-3.5" />
+                    11:30 - 12:30
+                  </span>
+                  <span className="flex items-center gap-1">
+                    <MapPin className="w-3.5 h-3.5" />
+                    Workshop Room 2
+                  </span>
+                </div>
+              </div>
+
+              <Button
+                variant="ghost"
+                size="icon"
+                className="text-destructive hover:text-destructive shrink-0 self-end sm:self-center"
+              >
+                <Trash2 className="w-4 h-4" />
+              </Button>
+            </CardContent>
+          </Card>
         </div>
       </div>
     </div>
