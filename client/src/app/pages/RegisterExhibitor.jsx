@@ -1,4 +1,4 @@
-
+import { useState } from "react"
 import { Button } from "@/components/ui/button"
 import {
   Field,
@@ -9,24 +9,44 @@ import {
   FieldSeparator,
   FieldSet,
 } from "@/components/ui/field"
-import { Input } from "@/components/ui/input"
-import { Textarea } from "@/components/ui/textarea"
+import { Input } from "@/components/ui/input";
+import axios from "axios"
 
 const RegisterExhibitor = () => {
+  const [companyName, setCompanyName] = useState("")
+  const [expoName, setExpoName] = useState("")
+  const [companyLogo, setCompanyLogo] = useState(null)
+  const [companyDocument, setCompanyDocument] = useState(null)
+  
+  const handleReset = () => {
+    setCompanyName("")
+    setExpoName("")
+    setCompanyLogo(null)
+    setCompanyDocument(null)
+  }
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault()
+    try {
+      const formData = new FormData()
+      formData.append("companyName", companyName)
+      formData.append("expoName", expoName)
+      formData.append("companyLogo", companyLogo)
+      formData.append("companyDocument", companyDocument)
+      formData.append("role", "exibitor")
 
+      const response = await axios.post("/register", formData)
+
+      console.log(response.data)
+    } catch (error) {
+      console.error(error)
+    }
   }
 
   return (
     <div className="w-full max-w-2xl mx-auto py-10">
-
-      <form onSubmit={handleSubmit} className="space-y-6">
-
+      <form onSubmit={handleSubmit} onReset={handleReset} className="space-y-6">
         <FieldGroup>
-
-          {/* Company Registration */}
           <FieldSet>
             <FieldLegend className="text-xl font-bold">
               Company Registration
@@ -37,7 +57,6 @@ const RegisterExhibitor = () => {
             </FieldDescription>
 
             <FieldGroup>
-
               <Field>
                 <FieldLabel htmlFor="companyName">
                   Company Name
@@ -47,14 +66,16 @@ const RegisterExhibitor = () => {
                   id="companyName"
                   name="companyName"
                   placeholder="Enter your company name"
+                  value={companyName}
+                  onChange={(e) => setCompanyName(e.target.value)}
                   required
                 />
               </Field>
-
             </FieldGroup>
           </FieldSet>
 
           <FieldSeparator />
+
 
           <FieldSet>
             <FieldLegend className="text-xl font-bold">
@@ -66,7 +87,6 @@ const RegisterExhibitor = () => {
             </FieldDescription>
 
             <FieldGroup>
-
               <Field>
                 <FieldLabel htmlFor="expoName">
                   Expo Name
@@ -76,43 +96,16 @@ const RegisterExhibitor = () => {
                   id="expoName"
                   name="expoName"
                   placeholder="Enter expo name"
+                  value={expoName}
+                  onChange={(e) => setExpoName(e.target.value)}
                   required
                 />
               </Field>
-
             </FieldGroup>
           </FieldSet>
 
           <FieldSeparator />
 
-
-          <FieldSet>
-            <FieldLegend className="text-xl font-bold">
-              Products & Services
-            </FieldLegend>
-
-            <FieldDescription>
-              List the products or services your company will showcase.
-            </FieldDescription>
-
-            <FieldGroup>
-
-              <Field>
-                <FieldLabel htmlFor="products">
-                  Products / Services
-                </FieldLabel>
-
-                <Textarea
-                  id="products"
-                  name="products"
-                  placeholder="Describe your products or services..."
-                  className="resize-none"
-                  required
-                />
-              </Field>
-
-            </FieldGroup>
-          </FieldSet>
 
           <FieldSeparator />
 
@@ -126,7 +119,6 @@ const RegisterExhibitor = () => {
             </FieldDescription>
 
             <FieldGroup>
-
               <Field>
                 <FieldLabel htmlFor="companyLogo">
                   Company Logo
@@ -137,6 +129,7 @@ const RegisterExhibitor = () => {
                   name="companyLogo"
                   type="file"
                   accept="image/*"
+                  onChange={(e) => setCompanyLogo(e.target.files[0])}
                   required
                 />
               </Field>
@@ -151,16 +144,15 @@ const RegisterExhibitor = () => {
                   name="companyDocument"
                   type="file"
                   accept=".pdf,.doc,.docx"
+                  onChange={(e) => setCompanyDocument(e.target.files[0])}
                   required
                 />
               </Field>
-
             </FieldGroup>
           </FieldSet>
 
           {/* Submit */}
           <Field orientation="horizontal" className="justify-end">
-
             <Button type="reset" variant="outline">
               Cancel
             </Button>
@@ -168,11 +160,8 @@ const RegisterExhibitor = () => {
             <Button type="submit">
               Register as Exhibitor
             </Button>
-
           </Field>
-
         </FieldGroup>
-
       </form>
     </div>
   )

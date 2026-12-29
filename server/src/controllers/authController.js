@@ -1,43 +1,80 @@
 import bcrypt from 'bcrypt';
 import User from '../models/user.js';
-import AppError from '../utils/appError.js';
 
 const authController = {
 
-    registerUser: async (req, res) => {
+    registerUser: async (req, res, next) => {
 
-        const {
-            name,
-            email,
-            password,
-            role = 'attendee'
-        } = req.validated.body;
+        try {
 
-        const existingUser = await User.exists({ email });
+            const { name, email, password, role ,companyDocument,companyLogo} = req.body;
 
-        if (existingUser) {
-            throw new AppError('Email already registered.', 409);
+            const existingUser = await User.findOne({ email });
+
+            if (existingUser) {
+                return res.status(409).json({
+                    message: 'Email already registered.'
+                });
+            }
+
+            const hashedPassword = await bcrypt.hash(password, 12);
+
+            const user = await User.create({
+                name,
+                email,
+                password: hashedPassword,
+                role: role === 'exhibitor' ? 'exhibitor' : 'attendee'
+            });
+
+            return res.status(201).json({
+                message: 'Registration successful.',
+                data: {
+                    id: user._id,
+                    name: user.name,
+                    email: user.email,
+                    role: user.role
+                }
+            });
+
+        } catch (error) {
+            next(error);
         }
 
-        const hashedPassword = await bcrypt.hash(password, 12);
+    },
 
-        const user = await User.create({
-            name,
-            email,
-            password: hashedPassword,
-            role
-        });
+    loginUser: async (req, res, next) => {
 
-        return res.status(201).json({
-            success: true,
-            message: 'User registered successfully.',
-            data: {
-                id: user._id,
-                name: user.name,
-                email: user.email,
-                role: user.role
+        try {
+
+            const { email, password } = req.body;
+
+            const user = await User.findOne({ email }).select('+password');
+
+            if (!user || !(await bcrypt.compare(password, user.password))) {
+                return res.status(401).json({
+                    message: 'Invalid email or password.'
+                });
             }
-        });
+
+            req.session.regenerate((error) => {
+
+                if (error) return next(error);
+
+                req.session.user = {
+                    id: user._id,
+                    role: user.role
+                };
+
+                return res.status(200).json({
+                    message: 'Login successful.',
+                    role: user.role
+                });
+
+            });
+
+        } catch (error) {
+            next(error);
+        }
 
     }
 

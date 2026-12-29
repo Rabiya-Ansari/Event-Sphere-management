@@ -1,5 +1,4 @@
 import Expo from '../models/expo.js';
-import AppError from '../utils/appError.js';
 
 const expoFields = [
     'title',
@@ -8,117 +7,149 @@ const expoFields = [
     'location',
     'description',
     'theme',
+    'floorPlan',
     'status'
 ];
 
 const getExpoData = (body = {}) => {
 
-    return Object.fromEntries(
-        expoFields
-            .filter(field => Object.hasOwn(body, field))
-            .map(field => [field, body[field]])
-    );
+    const data = {};
 
+    for (const field of expoFields) {
+        if (body[field] !== undefined) {
+            data[field] = body[field];
+        }
+    }
+
+    return data;
 };
 
 const expoController = {
 
-    createExpo: async (req, res) => {
+    createExpo: async (req, res, next) => {
 
-        const expo = await Expo.create(getExpoData(req.body));
+        try {
 
-        return res.status(201).json({
-            success: true,
-            message: 'Expo created successfully.',
-            data: expo
-        });
+            const expo = await Expo.create(getExpoData(req.body));
+
+            return res.status(201).json({
+                message: 'Expo created successfully.',
+                data: expo
+            });
+
+        } catch (error) {
+            next(error);
+        }
 
     },
 
-    getExpos: async (req, res) => {
+    getExpos: async (req, res, next) => {
 
-        const expos = await Expo.find({
-            deletedAt: null
-        }).sort({ startDate: 1 });
+        try {
 
-        return res.status(200).json({
-            success: true,
-            data: expos
-        });
+            const expos = await Expo.find({
+                deletedAt: null
+            }).sort({ startDate: 1 });
+
+            return res.status(200).json({
+                data: expos
+            });
+
+        } catch (error) {
+            next(error);
+        }
 
     },
 
-    getExpoById: async (req, res) => {
+    getExpoById: async (req, res, next) => {
 
-        const expo = await Expo.findOne({
-            _id: req.params.id,
-            deletedAt: null
-        });
+        try {
 
-        if (!expo) {
-            throw new AppError('Expo not found.', 404);
-        }
-
-        return res.status(200).json({
-            success: true,
-            data: expo
-        });
-
-    },
-
-    updateExpo: async (req, res) => {
-
-        const expo = await Expo.findOne({
-            _id: req.params.id,
-            deletedAt: null
-        });
-
-        if (!expo) {
-            throw new AppError('Expo not found.', 404);
-        }
-
-        const data = getExpoData(req.body);
-
-        if (!Object.keys(data).length) {
-            throw new AppError('No valid fields provided.', 400);
-        }
-
-        expo.set(data);
-
-        if (expo.endDate < expo.startDate) {
-            throw new AppError('Invalid expo date range.', 400);
-        }
-
-        await expo.save();
-
-        return res.status(200).json({
-            success: true,
-            message: 'Expo updated successfully.',
-            data: expo
-        });
-
-    },
-
-    deleteExpo: async (req, res) => {
-
-        const expo = await Expo.findOneAndUpdate(
-            {
+            const expo = await Expo.findOne({
                 _id: req.params.id,
                 deletedAt: null
-            },
-            {
-                deletedAt: new Date()
-            }
-        );
+            });
 
-        if (!expo) {
-            throw new AppError('Expo not found.', 404);
+            if (!expo) {
+                return res.status(404).json({
+                    message: 'Expo not found.'
+                });
+            }
+
+            return res.status(200).json({
+                data: expo
+            });
+
+        } catch (error) {
+            next(error);
         }
 
-        return res.status(200).json({
-            success: true,
-            message: 'Expo deleted successfully.'
-        });
+    },
+
+    updateExpo: async (req, res, next) => {
+
+        try {
+
+            const expo = await Expo.findOne({
+                _id: req.params.id,
+                deletedAt: null
+            });
+
+            if (!expo) {
+                return res.status(404).json({
+                    message: 'Expo not found.'
+                });
+            }
+
+            const data = getExpoData(req.body);
+
+            if (!Object.keys(data).length) {
+                return res.status(400).json({
+                    message: 'No valid fields provided.'
+                });
+            }
+
+            expo.set(data);
+            await expo.save();
+
+            return res.status(200).json({
+                message: 'Expo updated successfully.',
+                data: expo
+            });
+
+        } catch (error) {
+            next(error);
+        }
+
+    },
+
+    deleteExpo: async (req, res, next) => {
+
+        try {
+
+            const expo = await Expo.findOneAndUpdate(
+                {
+                    _id: req.params.id,
+                    deletedAt: null
+                },
+                {
+                    deletedAt: new Date()
+                }
+            );
+
+            if (!expo) {
+                return res.status(404).json({
+                    message: 'Expo not found.'
+                });
+            }
+
+            return res.status(200).json({
+                message: 'Expo deleted successfully.'
+            });
+
+        } catch (error) {
+            next(error);
+        }
 
     }
 

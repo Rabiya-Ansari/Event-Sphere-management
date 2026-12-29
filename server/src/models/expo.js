@@ -16,12 +16,6 @@ const expoSchema = new mongoose.Schema({
     endDate: {
         type: Date,
         required: true,
-        validate: {
-            validator: function (value) {
-                return value >= this.startDate;
-            },
-            message: 'End date cannot be before start date.'
-        }
     },
 
     location: {

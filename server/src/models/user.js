@@ -24,10 +24,40 @@ const userSchema = new mongoose.Schema({
 
     role: {
         type: String,
-        enum: ['admin', 'exhibitor', 'attendee'],
         default: 'attendee'
+    },
+    companyName: {
+        type: String,
+        default: null,
+        trim: true
+    },
+    expoTitle: {
+        type: String,
+        default: null
+    },
+    category: {
+        type: String,
+        default: null,
+        trim: true
+    },
+
+    description: {
+        type: String,
+        default: null,
+    },
+
+    logo: {
+        type: String,
+        default: null,
+    },
+
+    contactEmail: {
+        type: String,
+        lowercase: true,
+        default: null,
+        trim: true
     }
-    
+
 }, { timestamps: true });
 
 const User = mongoose.model('User', userSchema);

@@ -1,7 +1,9 @@
-import AppError from '../utils/appError.js';
+export const notFound = (req, res) => {
 
-export const notFound = (req, res, next) => {
-    next(new AppError('Route not found.', 404));
+    res.status(404).json({
+        message: 'Route not found.'
+    });
+
 };
 
 export const errorHandler = (error, req, res, next) => {
@@ -10,46 +12,26 @@ export const errorHandler = (error, req, res, next) => {
         return next(error);
     }
 
-    let statusCode = 500;
-    let message = 'Internal server error.';
-
-    if (error instanceof AppError) {
-        statusCode = error.statusCode;
-        message = error.message;
+    if (error.name === 'ValidationError' || error.name === 'CastError') {
+        return res.status(400).json({
+            message: 'Invalid request data.'
+        });
     }
 
-    else if (error.name === 'ValidationError') {
-        statusCode = 400;
-        message = 'Invalid request data.';
+    if (error.code === 11000) {
+        return res.status(409).json({
+            message: 'Record already exists.'
+        });
     }
 
-    else if (error.name === 'CastError') {
-        statusCode = 400;
-        message = 'Invalid resource ID or field value.';
-    }
+    const status = error.statusCode || 500;
 
-    else if (error.code === 11000) {
-        statusCode = 409;
-        message = 'Record already exists.';
-    }
-
-    else if (error.type === 'entity.parse.failed') {
-        statusCode = 400;
-        message = 'Invalid JSON format.';
-    }
-
-    else if (error.type === 'entity.too.large') {
-        statusCode = 413;
-        message = 'Request body is too large.';
-    }
-
-    if (statusCode === 500) {
+    if (status === 500) {
         console.error(error);
     }
 
-    return res.status(statusCode).json({
-        success: false,
-        message 
+    return res.status(status).json({
+        message: status === 500 ? 'Internal server error.' : error.message
     });
 
 };
