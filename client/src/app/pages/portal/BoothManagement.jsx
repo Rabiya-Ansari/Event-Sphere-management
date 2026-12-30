@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -19,37 +19,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-
-const booths = [
-  {
-    boothNumber: "A-101",
-    expo: "TechConnect Expo 2027",
-    size: "10x10",
-    status: "reserved",
-    assignedExhibitor: "65f1a9c2e4b0a12345678901",
-  },
-  {
-    boothNumber: "A-102",
-    expo: "TechConnect Expo 2027",
-    size: "10x10",
-    status: "available",
-    assignedExhibitor: "",
-  },
-  {
-    boothNumber: "A-103",
-    expo: "GreenEnergy Trade Show",
-    size: "10x20",
-    status: "reserved",
-    assignedExhibitor: "65f1a9c2e4b0a12345678902",
-  },
-  {
-    boothNumber: "B-201",
-    expo: "Retail & E-Commerce Summit",
-    size: "20x20",
-    status: "available",
-    assignedExhibitor: "",
-  },
-];
+import axios from "axios";
 
 const statusBadgeVariant = {
   available: "outline",
@@ -58,6 +28,32 @@ const statusBadgeVariant = {
 
 const BoothManagement = () => {
   const [isOpen, setIsOpen] = useState(false);
+  const [booths, setBooths] = useState([]);
+  const [expos, setExpos] = useState([]);
+
+  const fetchBooths = async () => {
+    try {
+      const response = await axios.get("http://localhost:5000/booths");
+      console.log("Booths:", response.data.booths);
+      setBooths(response.data.booths || []);
+    } catch (err) {
+      console.error("Failed to fetch booths:", err);
+    }
+  };
+
+  const fetchExpos = async () => {
+    try {
+      const response = await axios.get("http://localhost:5000/expos");
+      setExpos(response.data.expos);
+    } catch (err) {
+      console.error("Failed to fetch expos:", err);
+    }
+  };
+
+  useEffect(() => {
+    fetchBooths();
+    fetchExpos();
+  }, []);
 
   return (
     <div className="space-y-6">
@@ -93,7 +89,7 @@ const BoothManagement = () => {
               </button>
             </div>
 
-            <form className="space-y-4">
+            <form onSubmit={(e) => e.preventDefault()} className="space-y-4">
               <div className="space-y-1.5">
                 <Label htmlFor="expo">
                   Expo <span className="text-destructive">*</span>
@@ -103,11 +99,11 @@ const BoothManagement = () => {
                     <SelectValue placeholder="Select expo" />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="expo1">TechConnect Expo 2027</SelectItem>
-                    <SelectItem value="expo2">GreenEnergy Trade Show</SelectItem>
-                    <SelectItem value="expo3">
-                      Retail & E-Commerce Summit
-                    </SelectItem>
+                    {expos.map((expo) => (
+                      <SelectItem key={expo._id} value={expo._id}>
+                        {expo.title}
+                      </SelectItem>
+                    ))}
                   </SelectContent>
                 </Select>
               </div>
@@ -203,40 +199,53 @@ const BoothManagement = () => {
               </TableRow>
             </TableHeader>
             <TableBody>
-              {booths.map((booth) => (
-                <TableRow key={booth.boothNumber}>
-                  <TableCell className="font-medium">
-                    {booth.boothNumber}
-                  </TableCell>
-                  <TableCell className="text-sm text-muted-foreground">
-                    {booth.expo}
-                  </TableCell>
-                  <TableCell className="text-sm">{booth.size} ft</TableCell>
-                  <TableCell className="text-sm font-mono text-xs">
-                    {booth.assignedExhibitor || (
-                      <span className="font-sans text-sm text-muted-foreground">
-                        Unassigned
-                      </span>
-                    )}
-                  </TableCell>
-                  <TableCell>
-                    <Badge
-                      variant={statusBadgeVariant[booth.status]}
-                      className="capitalize"
-                    >
-                      {booth.status}
-                    </Badge>
-                  </TableCell>
-                  <TableCell className="text-right space-x-2 whitespace-nowrap">
-                    <Button variant="outline" size="sm">
-                      Edit
-                    </Button>
-                    <Button variant="destructive" size="sm">
-                      Delete
-                    </Button>
+              {booths.length === 0 ? (
+                <TableRow>
+                  <TableCell
+                    colSpan={6}
+                    className="text-center py-6 text-muted-foreground"
+                  >
+                    No booths found.
                   </TableCell>
                 </TableRow>
-              ))}
+              ) : (
+                booths.map((booth) => (
+                  <TableRow key={booth._id || booth.boothNumber}>
+                    <TableCell className="font-medium">
+                      {booth.boothNumber}
+                    </TableCell>
+                    <TableCell className="text-sm text-muted-foreground">
+                      {booth.expo?.title || booth.expo || "N/A"}
+                    </TableCell>
+                    <TableCell className="text-sm">{booth.size} ft</TableCell>
+                    <TableCell className="text-sm font-mono text-xs">
+                      {booth.assignedExhibitor?.name ||
+                        booth.assignedExhibitor?.companyName ||
+                        booth.assignedExhibitor || (
+                          <span className="font-sans text-sm text-muted-foreground">
+                            Unassigned
+                          </span>
+                        )}
+                    </TableCell>
+                    <TableCell>
+                      <Badge
+                        variant={statusBadgeVariant[booth.status]}
+                        className="capitalize"
+                      >
+                        {booth.status}
+                      </Badge>
+                    </TableCell>
+                    <TableCell className="text-right space-x-2 whitespace-nowrap">
+                      <Button variant="outline" size="sm">
+                        Edit
+                      </Button>
+                      <Button variant="destructive" size="sm">
+                        Delete
+                      </Button>
+                    </TableCell>
+                  </TableRow>
+                ))
+              )}
             </TableBody>
           </Table>
         </CardContent>

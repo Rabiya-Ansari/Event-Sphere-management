@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -18,77 +18,38 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-
-const initialExhibitors = [
-  {
-    id: 1,
-    company: "TechNova Solutions",
-    category: "AI & Software",
-    contactPerson: "Ahmed Siddiqui",
-    email: "ahmed@technova.pk",
-    booth: "A-101",
-    status: "Active",
-  },
-  {
-    id: 2,
-    company: "GreenByte Corp",
-    category: "Renewable Energy",
-    contactPerson: "Hina Malik",
-    email: "hina@greenbyte.com",
-    booth: "A-103",
-    status: "Active",
-  },
-  {
-    id: 3,
-    company: "Apex Cloud",
-    category: "Cloud Infrastructure",
-    contactPerson: "Bilal Qureshi",
-    email: "bilal@apexcloud.io",
-    booth: "B-201",
-    status: "Active",
-  },
-  {
-    id: 4,
-    company: "CyberShield AI",
-    category: "Cybersecurity",
-    contactPerson: "Zainab Tariq",
-    email: "zainab@cybershield.ai",
-    booth: "B-204",
-    status: "Inactive",
-  },
-];
-
-const statusBadgeVariant = {
-  Active: "default",
-  Inactive: "secondary",
-};
+import axios from "axios";
 
 const Exhibitors = () => {
-  const [exhibitors, setExhibitors] = useState(initialExhibitors);
+  const [exhibitors, setExhibitors] = useState([]);
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState("All");
 
-  const filteredExhibitors = exhibitors.filter((item) => {
-    const matchesSearch =
-      item.company.toLowerCase().includes(search.toLowerCase()) ||
-      item.category.toLowerCase().includes(search.toLowerCase()) ||
-      item.booth.toLowerCase().includes(search.toLowerCase());
-
-    const matchesStatus =
-      statusFilter === "All" || item.status === statusFilter;
-
-    return matchesSearch && matchesStatus;
-  });
-
-  const handleToggleStatus = (id) => {
-    setExhibitors((prev) =>
-      prev.map((item) =>
-        item.id === id
-          ? { ...item, status: item.status === "Active" ? "Inactive" : "Active" }
-          : item
-      )
-    );
+  const fetchExhibitors = async () => {
+    try {
+      const response = await axios.get("http://localhost:5000/exhibitors");
+      console.log("Exhibitors:", response.data.exhibitors);
+      setExhibitors(response.data.exhibitors);
+    } catch (err) {
+      console.error("Failed to fetch exhibitors:", err);
+    }
   };
+
+  useEffect(() => {
+    fetchExhibitors();
+  }, []);
+
+  const filteredExhibitors = exhibitors.filter((item) => {
+    const company = item.companyName || item.name || "";
+    const category = item.category || "";
+    const email = item.contactEmail || item.email || "";
+
+    return (
+      company.toLowerCase().includes(search.toLowerCase()) ||
+      category.toLowerCase().includes(search.toLowerCase()) ||
+      email.toLowerCase().includes(search.toLowerCase())
+    );
+  });
 
   return (
     <div className="space-y-6">
@@ -103,7 +64,7 @@ const Exhibitors = () => {
       {/* Filters */}
       <div className="flex flex-wrap items-center gap-3">
         <Input
-          placeholder="Search company, category, or booth..."
+          placeholder="Search company, category, or email..."
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           className="max-w-xs"
@@ -123,7 +84,9 @@ const Exhibitors = () => {
       {/* Exhibitors Table */}
       <Card>
         <CardHeader>
-          <CardTitle>Registered Exhibitors ({filteredExhibitors.length})</CardTitle>
+          <CardTitle>
+            Registered Exhibitors ({filteredExhibitors.length})
+          </CardTitle>
         </CardHeader>
         <CardContent className="p-0">
           <Table>
@@ -132,7 +95,7 @@ const Exhibitors = () => {
                 <TableHead>Company</TableHead>
                 <TableHead>Category</TableHead>
                 <TableHead>Contact</TableHead>
-                <TableHead>Booth</TableHead>
+                <TableHead>Expo</TableHead>
                 <TableHead>Status</TableHead>
                 <TableHead className="text-right">Action</TableHead>
               </TableRow>
@@ -149,32 +112,28 @@ const Exhibitors = () => {
                 </TableRow>
               ) : (
                 filteredExhibitors.map((item) => (
-                  <TableRow key={item.id}>
-                    <TableCell className="font-medium">{item.company}</TableCell>
+                  <TableRow key={item._id}>
+                    <TableCell className="font-medium">
+                      {item.companyName || item.name}
+                    </TableCell>
                     <TableCell className="text-sm text-muted-foreground">
-                      {item.category}
+                      {item.category || "N/A"}
                     </TableCell>
                     <TableCell>
-                      <div className="text-sm">{item.contactPerson}</div>
+                      <div className="text-sm">{item.name}</div>
                       <div className="text-xs text-muted-foreground">
-                        {item.email}
+                        {item.contactEmail || item.email}
                       </div>
                     </TableCell>
                     <TableCell className="text-sm font-medium">
-                      {item.booth}
+                      {item.expoTitle || "N/A"}
                     </TableCell>
                     <TableCell>
-                      <Badge variant={statusBadgeVariant[item.status]}>
-                        {item.status}
-                      </Badge>
+                      <Badge variant="default">Active</Badge>
                     </TableCell>
                     <TableCell className="text-right">
-                      <Button
-                        variant="outline"
-                        size="sm"
-                        onClick={() => handleToggleStatus(item.id)}
-                      >
-                        {item.status === "Active" ? "Deactivate" : "Activate"}
+                      <Button variant="outline" size="sm">
+                        View
                       </Button>
                     </TableCell>
                   </TableRow>

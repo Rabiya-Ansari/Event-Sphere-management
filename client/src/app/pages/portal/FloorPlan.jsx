@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -10,27 +10,39 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import axios from "axios";
 
-const booths = [
-  { id: "A-101", zone: "Zone A", size: "10x10", price: 500, status: "Occupied", exhibitor: "TechNova Solutions" },
-  { id: "A-102", zone: "Zone A", size: "10x10", price: 500, status: "Available", exhibitor: "" },
-  { id: "A-103", zone: "Zone A", size: "10x20", price: 900, status: "Reserved", exhibitor: "GreenByte Corp" },
-  { id: "A-104", zone: "Zone A", size: "10x10", price: 500, status: "Available", exhibitor: "" },
-  { id: "B-201", zone: "Zone B", size: "20x20", price: 1500, status: "Occupied", exhibitor: "Apex Cloud" },
-  { id: "B-202", zone: "Zone B", size: "10x10", price: 450, status: "Available", exhibitor: "" },
-  { id: "B-203", zone: "Zone B", size: "10x10", price: 450, status: "Available", exhibitor: "" },
-  { id: "B-204", zone: "Zone B", size: "10x20", price: 850, status: "Reserved", exhibitor: "CyberShield AI" },
-];
 
 const statusStyles = {
-  Available: "bg-emerald-50 border-emerald-400 text-emerald-700 hover:bg-emerald-100 cursor-pointer",
-  Reserved: "bg-amber-50 border-amber-400 text-amber-700 hover:bg-amber-100 cursor-pointer",
-  Occupied: "bg-blue-50 border-blue-400 text-blue-700 hover:bg-blue-100 cursor-pointer",
+  available:
+    "bg-emerald-50 border-emerald-400 text-emerald-700 hover:bg-emerald-100 cursor-pointer",
+  reserved:
+    "bg-amber-50 border-amber-400 text-amber-700 hover:bg-amber-100 cursor-pointer",
 };
 
+
+
 const FloorPlan = () => {
+  const [expos, setExpos] = useState([]);
+  const [selectedExpo, setSelectedExpo] = useState(null);
+  const [booths, setBooths] = useState([]);
+
   const [isAddOpen, setIsAddOpen] = useState(false);
   const [isEditOpen, setIsEditOpen] = useState(false);
+  const fetchBooths = async () => {
+    try {
+      const response = await axios.get(`http://localhost:5000/booths`);
+      console.log(response.data.booths);
+      setBooths(response.data.booths);
+    }
+    catch (err) {
+      console.log(err)
+    }
+  }
+
+  useEffect(() => {
+    fetchBooths();
+  }, [])
 
   return (
     <div className="space-y-6">
@@ -56,10 +68,6 @@ const FloorPlan = () => {
           <span className="w-3 h-3 rounded-sm bg-amber-400 inline-block" />{" "}
           Reserved
         </span>
-        <span className="flex items-center gap-1.5">
-          <span className="w-3 h-3 rounded-sm bg-blue-400 inline-block" />{" "}
-          Occupied
-        </span>
       </div>
 
       {/* Full-Width Floor Grid */}
@@ -69,24 +77,31 @@ const FloorPlan = () => {
             Main Stage / Entrance
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-            {booths.map((booth) => (
-              <button
-                key={booth.id}
-                type="button"
-                onClick={() => setIsEditOpen(true)}
-                className={`border-2 rounded-xl p-4 text-left transition ${
-                  statusStyles[booth.status]
-                }`}
-              >
-                <div className="font-bold text-base">{booth.id}</div>
-                <div className="text-xs opacity-80 mt-1">{booth.size} ft</div>
-                <div className="text-xs font-medium mt-2 truncate">
-                  {booth.exhibitor || "Unassigned"}
-                </div>
-              </button>
-            ))}
-          </div>
+          {booths.length === 0 ? (
+            <div className="text-center py-10 text-sm text-muted-foreground">
+              No booths found.
+            </div>
+          ) : (
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+              {booths.map((booth) => (
+                <button
+                  key={booth._id || booth.boothNumber}
+                  type="button"
+                  onClick={() => setIsEditOpen(true)}
+                  className={`border-2 rounded-xl p-4 text-left transition ${statusStyles[booth.status]
+                    }`}
+                >
+                  <div className="font-bold text-base">{booth.boothNumber}</div>
+                  <div className="text-xs opacity-80 mt-1">{booth.size} ft</div>
+                  <div className="text-xs font-medium mt-2 truncate">
+                    {booth.assignedExhibitor?.companyName ||
+                      booth.assignedExhibitor?.name ||
+                      (booth.status === "reserved" ? "Reserved" : "Available")}
+                  </div>
+                </button>
+              ))}
+            </div>
+          )}
         </CardContent>
       </Card>
 
@@ -110,36 +125,25 @@ const FloorPlan = () => {
               </button>
             </div>
 
-            <form className="space-y-4">
+            <form onSubmit={(e) => e.preventDefault()} className="space-y-4">
               <div className="space-y-1.5">
-                <Label htmlFor="zone">Zone</Label>
+                <Label htmlFor="editBoothNumber">Booth Number</Label>
                 <Input
-                  id="zone"
+                  id="editBoothNumber"
                   type="text"
-                  name="zone"
-                  placeholder="e.g. Zone A"
+                  name="boothNumber"
+                  placeholder="e.g. A-101"
                 />
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
-                <div className="space-y-1.5">
-                  <Label htmlFor="size">Size (ft)</Label>
-                  <Input
-                    id="size"
-                    type="text"
-                    name="size"
-                    placeholder="10x10"
-                  />
-                </div>
-                <div className="space-y-1.5">
-                  <Label htmlFor="price">Price ($)</Label>
-                  <Input
-                    id="price"
-                    type="number"
-                    name="price"
-                    placeholder="500"
-                  />
-                </div>
+              <div className="space-y-1.5">
+                <Label htmlFor="editSize">Size (ft)</Label>
+                <Input
+                  id="editSize"
+                  type="text"
+                  name="size"
+                  placeholder="10x10"
+                />
               </div>
 
               <div className="space-y-1.5">
@@ -149,19 +153,18 @@ const FloorPlan = () => {
                     <SelectValue placeholder="Select status" />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="Available">Available</SelectItem>
-                    <SelectItem value="Reserved">Reserved</SelectItem>
-                    <SelectItem value="Occupied">Occupied</SelectItem>
+                    <SelectItem value="available">Available</SelectItem>
+                    <SelectItem value="reserved">Reserved</SelectItem>
                   </SelectContent>
                 </Select>
               </div>
 
               <div className="space-y-1.5">
-                <Label htmlFor="exhibitor">Assigned Exhibitor</Label>
+                <Label htmlFor="editExhibitor">Assigned Exhibitor</Label>
                 <Input
-                  id="exhibitor"
+                  id="editExhibitor"
                   type="text"
-                  name="exhibitor"
+                  name="assignedExhibitor"
                   placeholder="Leave empty if available"
                 />
               </div>
@@ -201,43 +204,36 @@ const FloorPlan = () => {
               </button>
             </div>
 
-            <form className="space-y-4">
+            <form onSubmit={(e) => e.preventDefault()} className="space-y-4">
               <div className="space-y-1.5">
-                <Label htmlFor="newBoothId">Booth ID</Label>
+                <Label htmlFor="newBoothNumber">Booth Number</Label>
                 <Input
-                  id="newBoothId"
-                  name="id"
+                  id="newBoothNumber"
+                  name="boothNumber"
                   placeholder="e.g. C-301"
                 />
               </div>
 
               <div className="space-y-1.5">
-                <Label htmlFor="newZone">Zone</Label>
+                <Label htmlFor="newSize">Size (ft)</Label>
                 <Input
-                  id="newZone"
-                  name="zone"
-                  placeholder="e.g. Zone C"
+                  id="newSize"
+                  name="size"
+                  placeholder="10x10"
                 />
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
-                <div className="space-y-1.5">
-                  <Label htmlFor="newSize">Size (ft)</Label>
-                  <Input
-                    id="newSize"
-                    name="size"
-                    placeholder="10x10"
-                  />
-                </div>
-                <div className="space-y-1.5">
-                  <Label htmlFor="newPrice">Price ($)</Label>
-                  <Input
-                    id="newPrice"
-                    type="number"
-                    name="price"
-                    placeholder="500"
-                  />
-                </div>
+              <div className="space-y-1.5">
+                <Label>Status</Label>
+                <Select defaultValue="available">
+                  <SelectTrigger>
+                    <SelectValue placeholder="Select status" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="available">Available</SelectItem>
+                    <SelectItem value="reserved">Reserved</SelectItem>
+                  </SelectContent>
+                </Select>
               </div>
 
               <div className="flex justify-end gap-2 pt-2">

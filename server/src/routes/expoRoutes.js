@@ -4,7 +4,7 @@ import { authenticate, authorizeAdmin } from '../middleware/authMiddleware.js';
 
 const expoRoute = express.Router();
 
-expoRoute.get('/expos', expoController.getExpos);
+expoRoute.get('/expos', expoController.allExpos);
 expoRoute.get('/expos/:id', expoController.getExpoById);
 
 expoRoute.use('/expos', authenticate, authorizeAdmin);

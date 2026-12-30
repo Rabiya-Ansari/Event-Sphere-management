@@ -24,56 +24,84 @@ const Navbar = () => {
           <NavigationMenuList>
             {/* Home Link */}
             <NavigationMenuItem>
-              <NavigationMenuLink asChild className={navigationMenuTriggerStyle()}>
-                <Link to="/">Home</Link>
-                <Link >About</Link>
-                <Link to="/contact">Contact</Link>
+              <NavigationMenuLink
+                render={<Link to="/" />}
+                className={navigationMenuTriggerStyle()}
+              >
+                Home
               </NavigationMenuLink>
             </NavigationMenuItem>
 
-            
+            {/* About Link */}
+            <NavigationMenuItem>
+              <NavigationMenuLink
+                render={<Link to="/about" />}
+                className={navigationMenuTriggerStyle()}
+              >
+                About
+              </NavigationMenuLink>
+            </NavigationMenuItem>
+
+            {/* Contact Link */}
+            <NavigationMenuItem>
+              <NavigationMenuLink
+                render={<Link to="/contact" />}
+                className={navigationMenuTriggerStyle()}
+              >
+                Contact
+              </NavigationMenuLink>
+            </NavigationMenuItem>
+
             {/* <NavigationMenuItem>
               <NavigationMenuTrigger>Portals</NavigationMenuTrigger>
               <NavigationMenuContent>
                 <ul className="grid w-[220px] gap-1 p-2">
                   <li>
-                    <NavigationMenuLink asChild>
-                      <Link
-                        to="/portal"
-                        className="block select-none rounded-md p-2 text-sm leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground"
-                      >
-                        Admin Portal
-                      </Link>
+                    <NavigationMenuLink
+                      render={
+                        <Link
+                          to="/portal"
+                          className="block select-none rounded-md p-2 text-sm leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground"
+                        />
+                      }
+                    >
+                      Admin Portal
                     </NavigationMenuLink>
                   </li>
                   <li>
-                    <NavigationMenuLink asChild>
-                      <Link
-                        to="/portal/exhibitor"
-                        className="block select-none rounded-md p-2 text-sm leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground"
-                      >
-                        Exhibitor Portal
-                      </Link>
+                    <NavigationMenuLink
+                      render={
+                        <Link
+                          to="/portal/exhibitor"
+                          className="block select-none rounded-md p-2 text-sm leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground"
+                        />
+                      }
+                    >
+                      Exhibitor Portal
                     </NavigationMenuLink>
                   </li>
                   <li>
-                    <NavigationMenuLink asChild>
-                      <Link
-                        to="/registerExhibitor"
-                        className="block select-none rounded-md p-2 text-sm leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground"
-                      >
-                        Register Exhibitor
-                      </Link>
+                    <NavigationMenuLink
+                      render={
+                        <Link
+                          to="/registerExhibitor"
+                          className="block select-none rounded-md p-2 text-sm leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground"
+                        />
+                      }
+                    >
+                      Register Exhibitor
                     </NavigationMenuLink>
                   </li>
                   <li>
-                    <NavigationMenuLink asChild>
-                      <Link
-                        to="/registerAttendee"
-                        className="block select-none rounded-md p-2 text-sm leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground"
-                      >
-                        Register Attendee
-                      </Link>
+                    <NavigationMenuLink
+                      render={
+                        <Link
+                          to="/registerAttendee"
+                          className="block select-none rounded-md p-2 text-sm leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground"
+                        />
+                      }
+                    >
+                      Register Attendee
                     </NavigationMenuLink>
                   </li>
                 </ul>
@@ -82,9 +110,21 @@ const Navbar = () => {
 
             {/* Dashboard Link */}
             <NavigationMenuItem>
-              <NavigationMenuLink asChild className={navigationMenuTriggerStyle()}>
-                <Link to="/portal">Dashboard</Link>
-                <Link to="/login">Login</Link>
+              <NavigationMenuLink
+                render={<Link to="/portal" />}
+                className={navigationMenuTriggerStyle()}
+              >
+                Dashboard
+              </NavigationMenuLink>
+            </NavigationMenuItem>
+
+            {/* Login Link */}
+            <NavigationMenuItem>
+              <NavigationMenuLink
+                render={<Link to="/login" />}
+                className={navigationMenuTriggerStyle()}
+              >
+                Login
               </NavigationMenuLink>
             </NavigationMenuItem>
           </NavigationMenuList>

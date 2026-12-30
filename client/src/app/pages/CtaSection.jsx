@@ -14,16 +14,22 @@ const CtaSection = () => {
           sessions, create your free EventSphere account today.
         </p>
         <div className="flex flex-wrap items-center justify-center gap-3">
-          <Button variant="secondary" size="lg" asChild>
-            <Link to="/registerAttendee">Register as Attendee</Link>
+          <Button
+            variant="secondary"
+            size="lg"
+             nativeButton={false}
+            render={<Link to="/registerAttendee" />}
+          >
+            Register as Attendee
           </Button>
           <Button
             variant="outline"
             size="lg"
+             nativeButton={false}
             className="bg-transparent border-primary-foreground/40 text-primary-foreground hover:bg-primary-foreground hover:text-primary"
-            asChild
+            render={<Link to="/registerExhibitor" />}
           >
-            <Link to="/registerExhibitor">Become an Exhibitor</Link>
+            Become an Exhibitor
           </Button>
         </div>
       </div>

@@ -27,6 +27,7 @@ import ExhibitorSettings from './app/pages/portal/exibitor/ExhibitorSettings'
 import ExpoApplications from './app/pages/portal/exibitor/ExpoApplications'
 import ExhibitorFloorPlan from './app/pages/portal/exibitor/FloorPlan'
 import Contact from './app/pages/Contact'
+import FeedbackForm from './app/pages/FeedbackForm'
 
 
 const App = () => {
@@ -36,6 +37,7 @@ const App = () => {
         <Route path='/' element={<AppLayout />}>
           <Route index element={<LandingScreen />} />
           <Route path='/contact' element={<Contact />} />
+          <Route path='/feedback' element={<FeedbackForm />} />
 
         </Route>
 

@@ -155,7 +155,6 @@ const ExpoApplications = () => {
         </Dialog>
       </div>
 
-      {/* Full-Width Submitted Applications Table */}
       <Card>
         <CardHeader>
           <CardTitle>Submitted Applications ({applications.length})</CardTitle>

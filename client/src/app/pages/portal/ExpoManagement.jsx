@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -20,22 +20,12 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import axios from "axios";
 
 const ExpoManagement = () => {
   const [isOpen, setIsOpen] = useState(false);
-
-  const [expos, setExpos] = useState([
-    {
-      id: 1,
-      title: "TechConnect Expo 2027",
-      theme: "AI & Cloud Computing",
-      startDate: "2027-02-15",
-      endDate: "2027-02-18",
-      status: "upcoming",
-      location: "Karachi Expo Centre, Hall 1",
-      description: "A leading tech conference.",
-    },
-  ]);
+  const [expos, setExpos] = useState([]);
+  const today = new Date().toISOString().split("T")[0];
 
   const [formData, setFormData] = useState({
     title: "",
@@ -55,28 +45,19 @@ const ExpoManagement = () => {
     }));
   };
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-
-    const newExpo = {
-      id: Date.now(), 
-      ...formData,
-    };
-
-    setExpos((prev) => [...prev, newExpo]);
-
-  
-    setFormData({
-      title: "",
-      theme: "",
-      startDate: "",
-      endDate: "",
-      status: "upcoming",
-      location: "",
-      description: "",
-    });
-    setIsOpen(false);
+  const fetchExpos = async () => {
+    try {
+      const response = await axios.get("http://localhost:5000/expos");
+      console.log("Fetched Expos:", response.data);
+      setExpos(response.data.expos);
+    } catch (err) {
+      console.error("Failed to fetch expos:", err);
+    }
   };
+
+  useEffect(() => {
+    fetchExpos();
+  }, []);
 
   return (
     <div className="space-y-6">
@@ -90,7 +71,6 @@ const ExpoManagement = () => {
 
         <Button onClick={() => setIsOpen(true)}>+ Create Expo</Button>
       </div>
-
 
       {isOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
@@ -111,7 +91,7 @@ const ExpoManagement = () => {
               </button>
             </div>
 
-            <form onSubmit={handleSubmit} className="space-y-4">
+            <form onSubmit={(e) => e.preventDefault()} className="space-y-4">
               <div className="space-y-1.5">
                 <Label htmlFor="title">Expo Title</Label>
                 <Input
@@ -142,6 +122,7 @@ const ExpoManagement = () => {
                   <Input
                     id="startDate"
                     name="startDate"
+                    min={today}
                     type="date"
                     value={formData.startDate}
                     onChange={handleChange}
@@ -154,6 +135,7 @@ const ExpoManagement = () => {
                   <Input
                     id="endDate"
                     name="endDate"
+                    min={formData.startDate}
                     type="date"
                     value={formData.endDate}
                     onChange={handleChange}
@@ -220,7 +202,7 @@ const ExpoManagement = () => {
         </div>
       )}
 
-      {/* Full-Width Expos Table */}
+
       <Card>
         <CardHeader>
           <CardTitle>All Expos</CardTitle>
@@ -237,38 +219,49 @@ const ExpoManagement = () => {
               </TableRow>
             </TableHeader>
             <TableBody>
-              {expos.map((expo) => (
-                <TableRow key={expo.id}>
-                  <TableCell>
-                    <div className="font-medium">{expo.title}</div>
-                    <div className="text-xs text-muted-foreground">
-                      {expo.theme}
-                    </div>
-                  </TableCell>
-                  <TableCell className="text-sm whitespace-nowrap">
-                    <div>{expo.startDate}</div>
-                    <div className="text-xs text-muted-foreground">
-                      to {expo.endDate}
-                    </div>
-                  </TableCell>
-                  <TableCell className="text-sm text-muted-foreground max-w-[180px] truncate">
-                    {expo.location}
-                  </TableCell>
-                  <TableCell>
-                    <Badge variant="secondary" className="capitalize">
-                      {expo.status}
-                    </Badge>
-                  </TableCell>
-                  <TableCell className="text-right space-x-2 whitespace-nowrap">
-                    <Button variant="outline" size="sm">
-                      Edit
-                    </Button>
-                    <Button variant="destructive" size="sm">
-                      Delete
-                    </Button>
+              {expos.length === 0 ? (
+                <TableRow>
+                  <TableCell
+                    colSpan={5}
+                    className="text-center py-6 text-muted-foreground"
+                  >
+                    No expos found.
                   </TableCell>
                 </TableRow>
-              ))}
+              ) : (
+                expos.map((expo) => (
+                  <TableRow key={expo._id || expo.id}>
+                    <TableCell>
+                      <div className="font-medium">{expo.title}</div>
+                      <div className="text-xs text-muted-foreground">
+                        {expo.theme}
+                      </div>
+                    </TableCell>
+                    <TableCell className="text-sm whitespace-nowrap">
+                      <div>{expo.startDate?.slice(0, 10)}</div>
+                      <div className="text-xs text-muted-foreground">
+                        to {expo.endDate?.slice(0, 10)}
+                      </div>
+                    </TableCell>
+                    <TableCell className="text-sm text-muted-foreground max-w-[180px] truncate">
+                      {expo.location}
+                    </TableCell>
+                    <TableCell>
+                      <Badge variant="secondary" className="capitalize">
+                        {expo.status}
+                      </Badge>
+                    </TableCell>
+                    <TableCell className="text-right space-x-2 whitespace-nowrap">
+                      <Button variant="outline" size="sm">
+                        Edit
+                      </Button>
+                      <Button variant="destructive" size="sm">
+                        Delete
+                      </Button>
+                    </TableCell>
+                  </TableRow>
+                ))
+              )}
             </TableBody>
           </Table>
         </CardContent>

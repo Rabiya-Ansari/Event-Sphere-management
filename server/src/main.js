@@ -6,6 +6,9 @@ import session from 'express-session';
 import authRoute from './routes/authRoutes.js';
 import expoRoute from './routes/expoRoutes.js';
 import { notFound, errorHandler } from './middleware/errorMiddleware.js';
+import boothRoute from './routes/boothRoute.js';
+import appRoute from './routes/applicationRoute.js';
+import sessionRoute from './routes/sessionRoute.js';
 
 const app = express();
 
@@ -27,6 +30,9 @@ app.get('/', (req, res) => {
 
 app.use(authRoute);
 app.use(expoRoute);
+app.use(boothRoute);
+app.use(appRoute);
+app.use(sessionRoute);
 
 app.use(notFound);
 app.use(errorHandler);

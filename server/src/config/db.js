@@ -13,7 +13,7 @@ const connectDB = async () => {
     try {
 
         await mongoose.connect(process.env.DB_URL);
-        console.log('MongoDB Connected Successfully!');
+        console.log('Connected DB Name:', mongoose.connection.name);
 
     } catch (err) {
 

@@ -7,7 +7,18 @@ const authController = {
 
         try {
 
-            const { name, email, password, role ,companyDocument,companyLogo} = req.body;
+            const {
+                name,
+                email,
+                password,
+                role,
+                companyName,
+                expoTitle,
+                category,
+                description,
+                contactEmail,
+                companyLogo
+            } = req.body;
 
             const existingUser = await User.findOne({ email });
 
@@ -23,7 +34,13 @@ const authController = {
                 name,
                 email,
                 password: hashedPassword,
-                role: role === 'exhibitor' ? 'exhibitor' : 'attendee'
+                role: role === 'exhibitor' ? 'exhibitor' : 'attendee',
+                companyName: companyName || null,
+                expoTitle: expoTitle || null,
+                category: category || null,
+                description: description || null,
+                contactEmail: contactEmail || email,
+                logo: companyLogo || null
             });
 
             return res.status(201).json({
@@ -76,7 +93,28 @@ const authController = {
             next(error);
         }
 
+    },
+
+    getExhibitors: async (req, res, next) => {
+
+        try {
+
+            const exhibitors = await User.find({ role: 'exhibitor' });
+            res.send({ message: 'Exhibitors fetched successfully', exhibitors });
+
+        } catch (error) {
+            next(error);
+        }
+
+    },
+    getAttendees: async (req, res, next) => {
+    try {
+        const attendees = await User.find({ role: 'attendee' });
+        res.send({ message: 'Attendees fetched successfully', attendees });
+    } catch (err) {
+       console.log(err)
     }
+}
 
 };
 

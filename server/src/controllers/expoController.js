@@ -43,17 +43,11 @@ const expoController = {
 
     },
 
-    getExpos: async (req, res, next) => {
+    allExpos: async (req, res, next) => {
 
         try {
-
-            const expos = await Expo.find({
-                deletedAt: null
-            }).sort({ startDate: 1 });
-
-            return res.status(200).json({
-                data: expos
-            });
+            const expos = await Expo.find();
+            res.send({message:"Expos fetched successfully", expos});
 
         } catch (error) {
             next(error);
