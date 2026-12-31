@@ -7,16 +7,25 @@ import {
   FieldSet,
 } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
+import axios from "axios"
+import { useState } from "react"
 
 import { Link } from "react-router-dom"
 
 const Login = () => {
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
 
-  const handleSubmit = (e) => {
-    e.preventDefault()
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    try {
+      const response = await axios.post('http://localhost:5000/login', { email, password });
+      console.log(response.data);
 
-   
-  }
+    } catch (err) {
+      console.error(err);
+    }
+  };
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-muted/40 p-4">
@@ -53,7 +62,8 @@ const Login = () => {
                     name="email"
                     type="email"
                     placeholder="example@gmail.com"
-                    required
+                    required value={email}
+                    onChange={(e) => setEmail(e.target.value)}
                   />
                 </Field>
 
@@ -78,6 +88,8 @@ const Login = () => {
                     type="password"
                     placeholder="Enter your password"
                     required
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
                   />
                 </Field>
 

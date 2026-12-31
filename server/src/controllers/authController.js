@@ -3,8 +3,7 @@ import User from '../models/user.js';
 
 const authController = {
 
-    registerUser: async (req, res, next) => {
-
+    registerUser: async (req, res) => {
         try {
 
             const {
@@ -59,38 +58,32 @@ const authController = {
 
     },
 
-    loginUser: async (req, res, next) => {
+    loginUser: async (req, res) => {
 
         try {
 
+            console.log("Logging")
+
             const { email, password } = req.body;
 
-            const user = await User.findOne({ email }).select('+password');
+            const isRegistered = await User.findOne({ email : email }).select('+password');
 
-            if (!user || !(await bcrypt.compare(password, user.password))) {
-                return res.status(401).json({
-                    message: 'Invalid email or password.'
-                });
+            if(isRegistered){
+                const isMatch = await bcrypt.compare(password, isRegistered.password);
+                if(isMatch){
+                     res.send({message : "Login Successfull", isRegistered});
+                }
+                else {
+                    res.send({message : "Password is incorrect"});
+                }
+            }
+            else {
+                 res.send({message : "User not exist"});
+            }
             }
 
-            req.session.regenerate((error) => {
-
-                if (error) return next(error);
-
-                req.session.user = {
-                    id: user._id,
-                    role: user.role
-                };
-
-                return res.status(200).json({
-                    message: 'Login successful.',
-                    role: user.role
-                });
-
-            });
-
-        } catch (error) {
-            next(error);
+        catch (error) {
+            console.error(error);
         }
 
     },

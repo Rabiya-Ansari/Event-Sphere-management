@@ -10,11 +10,32 @@ import {
     FieldSet,
 } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
+import api from "../../services/api"
+import { useState } from "react"
 
 const RegisterAttendee = () => {
 
-    const handleSubmit = (e) => {
-        e.preventDefault()
+    const [name, setName] = useState("");
+    const [email, setEmail] = useState("");
+    const [password, setPassword] = useState("");
+    const [image, setImage] = useState(null);
+
+    const handleSubmit = async(e) => {
+        e.preventDefault();
+        try{
+           const formData=new FormData();
+
+           formData.append("name",name);
+           formData.append("email",email);
+           formData.append("password",password);
+           formData.append("image",image);
+
+            const res = await api.post("/register", formData);
+            console.log(res);
+        }
+        catch(err){
+            console.error(err);
+        }
 
     }
 
@@ -22,7 +43,7 @@ const RegisterAttendee = () => {
         <>
             <div className="w-full max-w-md mx-auto py-30">
 
-                <form onSubmit={handleSubmit}>
+                <form onSubmit={handleSubmit} encType="multipart/form-data">
 
                     <FieldGroup>
 
@@ -49,6 +70,8 @@ const RegisterAttendee = () => {
                                         name="name"
                                         placeholder="Enter your full name"
                                         required
+                                        value={name}
+                                        onChange={(e) => setName(e.target.value)}
                                     />
                                 </Field>
 
@@ -64,6 +87,8 @@ const RegisterAttendee = () => {
                                         type="email"
                                         placeholder="example@gmail.com"
                                         required
+                                        value={email}
+                                        onChange={(e) => setEmail(e.target.value)}
                                     />
                                 </Field>
 
@@ -79,21 +104,24 @@ const RegisterAttendee = () => {
                                         type="password"
                                         placeholder="Create your password"
                                         required
+                                        value={password}
+                                        onChange={(e) => setPassword(e.target.value)}
                                     />
                                 </Field>
 
-                                {/* Confirm Password */}
+                                {/* Profile */}
                                 <Field>
                                     <FieldLabel htmlFor="confirmPassword">
-                                        Confirm Password
+                                        Profile Image
                                     </FieldLabel>
 
                                     <Input
                                         id="confirmPassword"
                                         name="confirmPassword"
-                                        type="password"
+                                        type="file"
                                         placeholder="Confirm your password"
                                         required
+                                        onChange={(e) => setImage(e.target.files[0])}
                                     />
                                 </Field>
 
