@@ -27,7 +27,6 @@ const getExpoData = (body = {}) => {
 const expoController = {
 
     createExpo: async (req, res, next) => {
-
         try {
 
             const expo = await Expo.create(getExpoData(req.body));
@@ -47,7 +46,7 @@ const expoController = {
 
         try {
             const expos = await Expo.find();
-            res.send({message:"Expos fetched successfully", expos});
+            res.send({ message: "Expos fetched successfully", expos });
 
         } catch (error) {
             next(error);

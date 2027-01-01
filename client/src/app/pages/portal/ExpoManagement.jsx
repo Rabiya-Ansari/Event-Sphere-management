@@ -47,7 +47,7 @@ const ExpoManagement = () => {
 
   const fetchExpos = async () => {
     try {
-      const response = await axios.get("http://localhost:5000/expos");
+      const response = await axios.get("http://localhost:5000/expos", formData);
       console.log("Fetched Expos:", response.data);
       setExpos(response.data.expos);
     } catch (err) {
@@ -58,6 +58,17 @@ const ExpoManagement = () => {
   useEffect(() => {
     fetchExpos();
   }, []);
+
+  const handleSbmit = async (e) => {
+    e.preventDefault();
+    try {
+      const response = await axios.post("http://localhost:5000/expos",formData)
+      console.log(response.data.expos)
+    } catch (error) {
+      console.log(error)
+    }
+    
+  }
 
   return (
     <div className="space-y-6">
@@ -91,7 +102,7 @@ const ExpoManagement = () => {
               </button>
             </div>
 
-            <form onSubmit={(e) => e.preventDefault()} className="space-y-4">
+            <form onSubmit={handleSbmit} className="space-y-4">
               <div className="space-y-1.5">
                 <Label htmlFor="title">Expo Title</Label>
                 <Input
