@@ -21,10 +21,12 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import axios from "axios";
+import toast from "react-hot-toast";
 
 const ExpoManagement = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [expos, setExpos] = useState([]);
+  const [editId, setEditid] = useState(null)
   const today = new Date().toISOString().split("T")[0];
 
   const [formData, setFormData] = useState({
@@ -47,11 +49,11 @@ const ExpoManagement = () => {
 
   const fetchExpos = async () => {
     try {
-      const response = await axios.get("http://localhost:5000/expos", formData);
-      console.log("Fetched Expos:", response.data);
+      const response = await axios.get("http://localhost:5000/expos");
       setExpos(response.data.expos);
     } catch (err) {
       console.error("Failed to fetch expos:", err);
+      toast.error(response.data.message)
     }
   };
 
@@ -59,16 +61,54 @@ const ExpoManagement = () => {
     fetchExpos();
   }, []);
 
-  const handleSbmit = async (e) => {
-    e.preventDefault();
-    try {
-      const response = await axios.post("http://localhost:5000/expos",formData)
-      console.log(response.data.expos)
-    } catch (error) {
-      console.log(error)
-    }
-    
+ const handleSbmit = async (e) => {
+  e.preventDefault();
+  try {
+    const response = editId
+      ? await axios.patch(`http://localhost:5000/expos/${editId}`, formData)
+      : await axios.post("http://localhost:5000/expos", formData);
+
+    toast.success(response.data.message);
+
+    setEditid(null);
+    setFormData({
+      title: "",
+      theme: "",
+      startDate: "",
+      endDate: "",
+      status: "upcoming",
+      location: "",
+      description: "",
+    });
+    setIsOpen(false);
+    fetchExpos();
+  } catch (error) {
+    console.log(error);
+    toast.error(error.response.data.message);
   }
+};
+
+  const handleEdit = (expo) => {
+    setEditid(expo._id);
+    setFormData({
+      ...expo,
+      startDate: expo.startDate?.slice(0, 10) || "",
+      endDate: expo.endDate?.slice(0, 10) || "",
+    });
+
+    setIsOpen(true);
+  };
+
+  const handleDelete = async (id) => {
+    try {
+      const response = await axios.delete(`http://localhost:5000/expos/${id}`);
+      toast.success(response.data.message);
+      fetchExpos();
+    } catch (error) {
+      console.error(error);
+      toast.error(error.response.message);
+    }
+  };
 
   return (
     <div className="space-y-6">
@@ -263,10 +303,10 @@ const ExpoManagement = () => {
                       </Badge>
                     </TableCell>
                     <TableCell className="text-right space-x-2 whitespace-nowrap">
-                      <Button variant="outline" size="sm">
+                      <Button variant="outline" size="sm" onClick={() => handleEdit(expo)}>
                         Edit
                       </Button>
-                      <Button variant="destructive" size="sm">
+                      <Button variant="destructive" size="sm" onClick={() => handleDelete(expo._id)}>
                         Delete
                       </Button>
                     </TableCell>

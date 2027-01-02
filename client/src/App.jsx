@@ -28,11 +28,13 @@ import ExpoApplications from './app/pages/portal/exibitor/ExpoApplications'
 import ExhibitorFloorPlan from './app/pages/portal/exibitor/FloorPlan'
 import Contact from './app/pages/Contact'
 import FeedbackForm from './app/pages/FeedbackForm'
+import { Toaster } from "react-hot-toast";
 
 
 const App = () => {
   return (
     <>
+    <Toaster position="top-right" reverseOrder={false} />
       <Routes>
         <Route path='/' element={<AppLayout />}>
           <Route index element={<LandingScreen />} />
